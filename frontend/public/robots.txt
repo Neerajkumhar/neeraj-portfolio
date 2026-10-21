@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://neeraj-portfolio-ruddy.vercel.app/sitemap.xml

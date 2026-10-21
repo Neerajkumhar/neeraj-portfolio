@@ -287,3 +287,23 @@ export const formatRelativeDate = (isoDate: string): string => {
   if (days < 365) return `${Math.floor(days / 30)} mo ago`;
   return `${Math.floor(days / 365)} yr ago`;
 };
+
+// Attach a real repository to a featured project only when the live feed
+// contains a repo whose name matches one of its known aliases. Returns null
+// otherwise, so the UI never claims a source that was not verified.
+export const findMatchingRepo = (
+  aliases: string[],
+  repos: Project[],
+): Project | null => {
+  if (aliases.length === 0) return null;
+  const normalized = new Set(
+    aliases.map((alias) =>
+      alias.toLowerCase().replace(/[^a-z0-9]/g, ""),
+    ),
+  );
+  return (
+    repos.find((repo) =>
+      normalized.has(repo.title.toLowerCase().replace(/[^a-z0-9]/g, "")),
+    ) ?? null
+  );
+};

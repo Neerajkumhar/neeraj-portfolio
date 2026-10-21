@@ -1,33 +1,34 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { BlogPost, getPostsByDate } from '../data/blog';
+import { usePageTitle } from '../hooks/usePageTitle';
+import Icon from '../components/Icon';
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 const PostRow: React.FC<{ post: BlogPost }> = ({ post }) => (
-  <article className="group py-7 border-b border-[var(--rule)] grid md:grid-cols-[7rem_minmax(0,1fr)] gap-x-8 gap-y-2">
-    <p className="label text-[var(--text-faint)] md:pt-1.5">{formatDate(post.date)}</p>
-    <div>
-      <h2 className="font-display text-xl sm:text-2xl leading-snug">
-        <Link to={`/blog/${post.id}`} className="hover:text-[var(--accent)] transition-colors duration-150">
+  <article className="grid grid-cols-12 gap-x-6 gap-y-2 border-t border-[var(--rule)] py-6">
+    <div className="col-span-12 md:col-span-8">
+      <h3 className="display-sm">
+        <Link
+          to={`/blog/${post.id}`}
+          className="transition-colors duration-150 hover:text-[var(--accent)]"
+        >
           {post.title}
         </Link>
-      </h2>
-      <p className="mt-2.5 text-[var(--text-soft)] leading-relaxed">{post.excerpt}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        {post.tags.slice(0, 3).map((tag) => (
-          <span key={tag} className="label text-[var(--text-faint)]">
-            {tag}
-          </span>
-        ))}
-        <span className="label text-[var(--text-faint)]">{post.readTime} min read</span>
-      </div>
+      </h3>
+      <p className="mt-2 max-w-[62ch] text-[0.9375rem] text-[var(--text-soft)]">{post.excerpt}</p>
     </div>
+    <p className="col-span-12 text-[0.8125rem] text-[var(--text-faint)] md:col-span-4 md:text-right">
+      {formatDate(post.date)} &middot; {post.readTime} min read
+    </p>
   </article>
 );
 
 const Blog: React.FC = () => {
+  usePageTitle('Writing — Neeraj Kumhar');
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -38,57 +39,70 @@ const Blog: React.FC = () => {
 
   if (!featuredPost) {
     return (
-      <div className="min-h-screen pt-20 pb-12 px-5 sm:px-8 flex flex-col items-center justify-center">
-        <h2 className="section-heading mb-3">No posts yet</h2>
-        <p className="text-[var(--text-soft)]">Check back later for new articles.</p>
+      <div className="container-editorial flex min-h-[60vh] flex-col justify-center py-20">
+        <h1 className="display-lg">Writing</h1>
+        <p className="measure mt-5 text-[var(--text-soft)]">
+          No articles are published yet. New write-ups from shipped projects will appear here.
+        </p>
+        <Link to="/projects" className="btn-ghost mt-8 w-fit">
+          See the projects
+        </Link>
       </div>
     );
   }
 
   return (
     <div className="animate-fade-in">
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-12 sm:pt-28">
-        <p className="label text-[var(--text-faint)] mb-6">Writing</p>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight max-w-3xl">
-          Notes on building for the web.
-        </h1>
-        <p className="mt-7 text-lg text-[var(--text-soft)] max-w-prose">
-          Architecture decisions, performance work, and the occasional CSS rabbit hole — written up
-          from production projects.
-        </p>
+      <section className="container-editorial pt-10 sm:pt-14">
+          <h1 className="display-lg">Writing</h1>
+          <p className="measure mt-5 text-[var(--text-soft)]">
+            Notes from shipped projects: the decisions, trade-offs, and details that matter.
+            {allPosts.length > 0 && (
+              <>
+                {' '}
+                {allPosts.length} {allPosts.length === 1 ? 'article' : 'articles'} so far.
+              </>
+            )}
+          </p>
       </section>
 
-      <section className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="pb-4 border-b border-[var(--rule-strong)]">
-          <span className="label text-[var(--text-faint)]">Latest</span>
-          <h2 className="font-display text-xl mt-1.5">{featuredPost.title}</h2>
-          <p className="mt-2.5 text-[var(--text-soft)] max-w-prose leading-relaxed">
+      <section className="container-editorial section">
+        <div className="border-t border-[var(--rule-strong)] pt-7">
+          <p className="text-[0.8125rem] text-[var(--text-faint)]">
+            Latest &middot; {formatDate(featuredPost.date)} &middot; {featuredPost.readTime} min read
+          </p>
+
+          <h2 className="display-lg mt-5 max-w-3xl">
+            <Link
+              to={`/blog/${featuredPost.id}`}
+              className="transition-colors duration-150 hover:text-[var(--accent)]"
+            >
+              {featuredPost.title}
+            </Link>
+          </h2>
+
+          <p className="measure mt-4 text-[0.9375rem] text-[var(--text-soft)]">
             {featuredPost.excerpt}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="label text-[var(--text-faint)]">{formatDate(featuredPost.date)}</span>
-            <span className="label text-[var(--text-faint)]">{featuredPost.readTime} min read</span>
-            {featuredPost.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className="label text-[var(--text-faint)]">
-                {tag}
-              </span>
-            ))}
-          </div>
+
           <Link
             to={`/blog/${featuredPost.id}`}
-            className="mt-5 inline-flex items-center py-1 label text-[var(--accent)] hover:underline"
+            className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[0.875rem] text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline"
           >
-            Read article →
+            Read article
+            <Icon icon={ArrowRight} />
           </Link>
         </div>
 
         {otherPosts.length > 0 && (
-          <>
-            <h2 className="label text-[var(--text-faint)] pt-12 pb-1">Archive</h2>
-            {otherPosts.map((post) => (
-              <PostRow key={post.id} post={post} />
-            ))}
-          </>
+          <div className="mt-12">
+            <h2 className="display-md">Earlier</h2>
+            <div className="mt-5 border-b border-[var(--rule)]">
+              {otherPosts.map((post) => (
+                <PostRow key={post.id} post={post} />
+              ))}
+            </div>
+          </div>
         )}
       </section>
     </div>

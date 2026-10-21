@@ -1,11 +1,10 @@
 /* Latin-only subsets: the site has no Cyrillic/Greek/Vietnamese copy, and
    importing the full `400.css` pulls ~30 unused woff2 files into the bundle. */
-@import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-500.css';
-@import '@fontsource/inter/latin-600.css';
-@import '@fontsource/newsreader/latin-400.css';
-@import '@fontsource/newsreader/latin-500.css';
-@import '@fontsource/newsreader/latin-600.css';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-500.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 
@@ -15,45 +14,46 @@
 
 @layer base {
   :root {
-    --bg: #fafaf9;
-    --bg-raised: #ffffff;
-    --bg-sunken: #f5f5f4;
-    --text: #1a1a19;
-    --text-soft: #57534e;
-    --text-faint: #6e6862;
-    --rule: #e7e5e4;
-    --rule-strong: #d6d3d1;
-    --accent: #9a3412;
-    --accent-solid: #9a3412;
-    --accent-hover: #7c2d12;
-    /* Difficulty bars are meaningful non-text UI, so they need 3:1 against
-       their track; the -600 shades fail that in light mode (yellow-600 = 2.69). */
+    --bg: #f2efe9;
+    --bg-raised: #faf8f3;
+    --bg-sunken: #e8e4db;
+    --text: #19191b;
+    --text-soft: #55514b;
+    --text-faint: #635e57;
+    --rule: #d8d2c6;
+    --rule-strong: #bdb5a7;
+    --accent: #b23c08;
+    --accent-solid: #b23c08;
+    --accent-hover: #8f2f05;
+    --on-accent: #fffaf4;
     --diff-easy: #15803d;
     --diff-medium: #a16207;
     --diff-hard: #b91c1c;
+    color-scheme: light;
   }
 
   .dark {
-    --bg: #17171a;
-    --bg-raised: #1f1f23;
-    --bg-sunken: #121214;
-    --text: #fafaf9;
-    --text-soft: #a8a29e;
-    --text-faint: #96908a;
-    --rule: #2e2e33;
-    --rule-strong: #44444b;
-    --accent: #ea580c;
-    /* Dark mode needs a deeper fill for white text on it; #ea580c only
-       reaches 3.56:1 against white, #c2410c reaches 5.18:1. */
-    --accent-solid: #c2410c;
-    --accent-hover: #ea580c;
+    --bg: #19191b;
+    --bg-raised: #202023;
+    --bg-sunken: #141416;
+    --text: #f2efe9;
+    --text-soft: #aaa5a0;
+    --text-faint: #8c8781;
+    --rule: #2c2c30;
+    --rule-strong: #3d3d42;
+    --accent: #f15a24;
+    --accent-solid: #f15a24;
+    --accent-hover: #ff6a33;
+    --on-accent: #19191b;
     --diff-easy: #4ade80;
     --diff-medium: #facc15;
     --diff-hard: #f87171;
+    color-scheme: dark;
   }
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -64,6 +64,7 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   h1,
@@ -71,22 +72,30 @@
   h3,
   h4 {
     font-family: theme('fontFamily.display');
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: -0.015em;
-    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--accent);
   }
 
   ::selection {
     background-color: var(--accent);
-    color: #fafaf9;
+    color: var(--on-accent);
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
-  /* Quiet scrollbars that follow the theme */
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--rule-strong) transparent;
@@ -102,34 +111,198 @@
     border-radius: 9999px;
     border: 3px solid var(--bg);
   }
+
+  img {
+    background-color: var(--bg-sunken);
+  }
 }
 
 @layer components {
-  /* Uppercase mono label used for section eyebrows and metadata */
-  .label {
-    font-family: theme('fontFamily.mono');
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .container-editorial {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  /* Editorial section heading: mono eyebrow + serif title */
-  .section-heading {
+  @media (min-width: 640px) {
+    .container-editorial {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-editorial {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .display-xl {
     font-family: theme('fontFamily.display');
-    font-size: 2.25rem;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-size: clamp(2.75rem, 6.4vw, 4.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.028em;
   }
 
-  .rule-t {
-    border-top: 1px solid var(--rule);
+  .display-lg {
+    font-family: theme('fontFamily.display');
+    font-size: clamp(1.95rem, 3.6vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .display-md {
+    font-family: theme('fontFamily.display');
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .display-sm {
+    font-family: theme('fontFamily.display');
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  /* Editorial statements: serif used for a sentence rather than a heading, so
+     the display face carries voice across the page instead of only at the top
+     of each section. Sits one step below display-md and reads as prose. */
+  .statement {
+    font-family: theme('fontFamily.display');
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  .measure {
+    max-width: 68ch;
+  }
+
+  /* A ledger row that opens. The diagonal is drawn from two hairlines, the
+     same 1px weight as every other rule, so the hover state belongs to the
+     world rather than importing an icon or a shadow. Pure geometry, no color
+     until the row is active. */
+  .ledger-row {
+    position: relative;
+    transition: background-color 150ms ease;
+  }
+
+  .ledger-row::after {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    right: 0.35rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-top: 1px solid var(--rule-strong);
+    border-right: 1px solid var(--rule-strong);
+    opacity: 0;
+    transform: translate(-3px, 3px);
+    transition: opacity 150ms ease, transform 150ms ease, border-color 150ms ease;
+  }
+
+  .ledger-row:hover::after {
+    opacity: 1;
+    transform: translate(0, 0);
+    border-color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ledger-row::after {
+      transition: opacity 150ms ease;
+      transform: none;
+    }
+    .ledger-row:hover::after {
+      transform: none;
+    }
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.9rem;
+    padding: 0.7rem 1.25rem;
+    background-color: var(--accent-solid);
+    color: var(--on-accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    border: 1px solid var(--accent-solid);
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.9rem;
+    padding: 0.7rem 1.25rem;
+    background-color: transparent;
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    border: 1px solid var(--rule-strong);
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .field {
+    width: 100%;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule-strong);
+    border-radius: 0;
+    padding: 0.85rem 0;
+    color: var(--text);
+    font-size: 1rem;
+    transition: border-color 150ms ease;
+  }
+
+  .field::placeholder {
+    color: var(--text-faint);
+  }
+
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+    box-shadow: 0 1px 0 0 var(--accent);
+  }
+
+  .section {
+    padding-block: 3.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 5.5rem;
+    }
+  }
+
+  .prose-body {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text-soft);
   }
 
   .prose-body p {
-    margin-bottom: 1.15em;
-    color: var(--text-soft);
+    margin-bottom: 1.2em;
   }
 
   .prose-body p:last-child {
@@ -137,20 +310,26 @@
   }
 
   .prose-body h2 {
-    font-size: 1.5rem;
-    margin: 2em 0 0.6em;
+    font-family: theme('fontFamily.display');
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 2.2em 0 0.65em;
     color: var(--text);
   }
 
   .prose-body h3 {
-    font-size: 1.25rem;
-    margin: 1.75em 0 0.5em;
+    font-family: theme('fontFamily.display');
+    font-size: 1.3rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 1.9em 0 0.55em;
     color: var(--text);
   }
 
   .prose-body ul,
   .prose-body ol {
-    margin: 0 0 1.15em 1.25em;
+    margin: 0 0 1.2em 1.3em;
     color: var(--text-soft);
   }
 
@@ -163,24 +342,27 @@
   }
 
   .prose-body li {
-    margin-bottom: 0.4em;
+    margin-bottom: 0.45em;
+    padding-left: 0.2em;
+  }
+
+  .prose-body li::marker {
+    color: var(--accent);
   }
 
   .prose-body code {
     font-family: theme('fontFamily.mono');
-    font-size: 0.875em;
+    font-size: 0.85em;
     background-color: var(--bg-sunken);
     border: 1px solid var(--rule);
-    border-radius: 3px;
-    padding: 0.1em 0.35em;
+    padding: 0.08em 0.35em;
   }
 
   .prose-body pre {
     background-color: var(--bg-sunken);
     border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 1rem 1.15rem;
-    margin-bottom: 1.4em;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.5em;
     overflow-x: auto;
   }
 
@@ -189,34 +371,41 @@
     border: none;
     padding: 0;
     font-size: 0.8125rem;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
   .prose-body a {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .prose-body a:hover {
+    text-decoration-thickness: 2px;
   }
 
   .prose-body blockquote {
-    border-left: 2px solid var(--accent);
-    padding-left: 1.15rem;
-    margin: 1.5em 0;
-    color: var(--text-soft);
-    font-style: italic;
+    border-left: 1px solid var(--rule-strong);
+    padding-left: 1.25rem;
+    margin: 1.6em 0;
+    color: var(--text);
+    font-family: theme('fontFamily.display');
+    font-size: 1.35rem;
+    line-height: 1.35;
   }
 
   .prose-body table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 1.4em;
+    margin-bottom: 1.5em;
     font-size: 0.9375rem;
   }
 
   .prose-body th,
   .prose-body td {
     border: 1px solid var(--rule);
-    padding: 0.5rem 0.75rem;
+    padding: 0.55rem 0.75rem;
     text-align: left;
   }
 
@@ -234,7 +423,7 @@
   .prose-body hr {
     border: 0;
     border-top: 1px solid var(--rule);
-    margin: 2.5em 0;
+    margin: 2.75em 0;
   }
 }
 

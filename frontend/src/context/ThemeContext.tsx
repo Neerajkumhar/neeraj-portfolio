@@ -18,10 +18,11 @@ export const useTheme = () => {
 };
 
 const readInitialTheme = (): Theme => {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   const stored = localStorage.getItem('theme');
   if (stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  // The art direction is dark-first; light is the deliberate alternate.
+  return 'dark';
 };
 
 interface ThemeProviderProps {

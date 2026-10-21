@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { profile } from '../data/profile';
+import { usePageTitle } from '../hooks/usePageTitle';
+import Icon from '../components/Icon';
 
 const Contact: React.FC = () => {
+  usePageTitle('Contact — Neeraj Kumhar');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [error, setError] = useState<string | null>(null);
 
@@ -22,7 +26,18 @@ const Contact: React.FC = () => {
     e.preventDefault();
 
     if (!formData.name.trim() || !formData.message.trim()) {
-      setError('Add your name and a message so the email has somewhere to go.');
+      setError(
+        !formData.name.trim() && !formData.message.trim()
+          ? 'Add your name and a message so the email has somewhere to go.'
+          : !formData.name.trim()
+            ? 'Add your name so I know who the email is from.'
+            : 'Add a message so there is something to send.'
+      );
+      requestAnimationFrame(() => {
+        document
+          .getElementById(!formData.name.trim() ? 'name' : 'message')
+          ?.focus();
+      });
       return;
     }
 
@@ -37,53 +52,69 @@ const Contact: React.FC = () => {
   };
 
   const channels = [
-    { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
     { label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
-    { label: 'Location', value: `${profile.location} · ${profile.availability}` },
+    { label: 'Location', value: profile.location },
+    { label: 'Availability', value: profile.availability },
     { label: 'GitHub', value: 'github.com/Neerajkumhar', href: profile.links.github },
     { label: 'LinkedIn', value: 'linkedin.com/in/neeraj-kumhar', href: profile.links.linkedin },
     { label: 'LeetCode', value: 'leetcode.com/u/neerajkumhar2005', href: profile.links.leetcode },
   ];
 
-  const fieldClass =
-    'w-full px-3.5 py-2.5 bg-[var(--bg-raised)] border border-[var(--rule-strong)] rounded-sm text-[var(--text)] placeholder:text-[var(--text-faint)] focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] transition-colors duration-150';
-
   return (
     <div className="animate-fade-in">
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-12 sm:pt-28">
-        <p className="label text-[var(--text-faint)] mb-6">Contact</p>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight max-w-3xl">
-          Available for remote work and freelance contracts.
-        </h1>
-        <p className="mt-7 text-lg text-[var(--text-soft)] max-w-prose">
-          If you have a product that needs shipping or a backlog that needs clearing, email is the
-          fastest route. I reply to everything.
+      <section className="container-editorial pt-10 sm:pt-14">
+        <h1 className="display-lg">Contact</h1>
+        <p className="statement mt-4 max-w-[26ch] text-[var(--text)]">
+          Tell me what you are building.
         </p>
+        <div className="grid grid-cols-12 gap-y-8 pt-6 lg:gap-x-12">
+          <div className="col-span-12 lg:col-span-8">
+            <p className="measure text-[var(--text-soft)]">
+              Open to remote roles and freelance projects. Tell me what you are building and where
+              you need help &mdash; email is the fastest route, and I reply to everything.
+            </p>
+          </div>
+          <div className="col-span-12 flex items-end lg:col-span-4">
+            <a
+              href={`mailto:${profile.email}`}
+              className="group flex w-full items-baseline justify-between gap-4 border-t border-[var(--rule-strong)] border-b border-[var(--rule)] py-4"
+            >
+              <span className="font-mono text-sm text-[var(--text)] transition-colors duration-150 group-hover:text-[var(--accent)]">
+                {profile.email}
+              </span>
+              <Icon
+                icon={ArrowUpRight}
+                size="control"
+                className="text-[var(--text-faint)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+              />
+            </a>
+          </div>
+        </div>
       </section>
 
-      <section className="border-t border-[var(--rule)]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-x-16 gap-y-14">
-          {/* Channels */}
+      <section className="container-editorial section">
+        <div className="grid gap-x-16 gap-y-14 border-t border-[var(--rule-strong)] pt-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
-            <h2 className="label text-[var(--text-faint)] pb-4 border-b border-[var(--rule)]">
-              Direct
-            </h2>
-            <dl>
+            <h2 className="display-md">Direct</h2>
+            <dl className="mt-4">
               {channels.map((channel) => (
                 <div
                   key={channel.label}
-                  className="py-4 border-b border-[var(--rule)] grid grid-cols-[6rem_minmax(0,1fr)] gap-4 items-baseline"
+                  className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-[var(--rule)] py-4"
                 >
-                  <dt className="label text-[var(--text-faint)]">{channel.label}</dt>
-                  <dd className="font-mono text-sm text-[var(--text-soft)] break-all">
+                  <dt className="text-[0.8125rem] text-[var(--text-faint)]">{channel.label}</dt>
+                  <dd className="break-all font-mono text-[0.8125rem] text-[var(--text-soft)]">
                     {channel.href ? (
                       <a
                         href={channel.href}
                         target={channel.href.startsWith('http') ? '_blank' : undefined}
                         rel="noopener noreferrer"
-                        className="hover:text-[var(--accent)] transition-colors duration-150"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors duration-150 hover:text-[var(--accent)]"
                       >
                         {channel.value}
+                        {channel.href.startsWith('http') && (
+                          <Icon icon={ExternalLink} className="text-[var(--text-faint)]" />
+                        )}
                       </a>
                     ) : (
                       channel.value
@@ -94,15 +125,12 @@ const Contact: React.FC = () => {
             </dl>
           </div>
 
-          {/* Mail composer */}
           <div>
-            <h2 className="label text-[var(--text-faint)] pb-4 border-b border-[var(--rule)]">
-              Write a message
-            </h2>
+            <h2 className="display-md">Send a message</h2>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+            <form onSubmit={handleSubmit} className="mt-4 space-y-5" noValidate>
               <div>
-                <label htmlFor="name" className="label text-[var(--text-faint)] block mb-2">
+                <label htmlFor="name" className="mb-2 block text-[0.8125rem] text-[var(--text-soft)]">
                   Name
                 </label>
                 <input
@@ -111,15 +139,17 @@ const Contact: React.FC = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className={fieldClass}
+                  className="field"
                   placeholder="Your name"
                   autoComplete="name"
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? 'form-error' : undefined}
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="label text-[var(--text-faint)] block mb-2">
-                  Email <span className="normal-case tracking-normal">(optional)</span>
+                <label htmlFor="email" className="mb-2 block text-[0.8125rem] text-[var(--text-soft)]">
+                  Email <span className="text-[var(--text-faint)]">(optional)</span>
                 </label>
                 <input
                   type="email"
@@ -127,14 +157,14 @@ const Contact: React.FC = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={fieldClass}
+                  className="field"
                   placeholder="you@company.com"
                   autoComplete="email"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="label text-[var(--text-faint)] block mb-2">
+                <label htmlFor="message" className="mb-2 block text-[0.8125rem] text-[var(--text-soft)]">
                   Message
                 </label>
                 <textarea
@@ -143,30 +173,28 @@ const Contact: React.FC = () => {
                   value={formData.message}
                   onChange={handleChange}
                   rows={7}
-                  className={`${fieldClass} resize-y`}
+                  className="field resize-y"
                   placeholder="What are you building, and what do you need help with?"
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? 'form-error' : undefined}
                 />
               </div>
 
               {error && (
-                <p role="alert" className="text-sm text-[var(--accent)]">
+                <p id="form-error" role="alert" className="text-[0.875rem] text-[var(--accent)]">
                   {error}
                 </p>
               )}
 
-              <button
-                type="submit"
-                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--accent-solid)] text-white rounded-sm hover:bg-[var(--accent-hover)] transition-colors duration-150 text-sm font-medium"
-              >
+              <button type="submit" className="btn-primary w-full sm:w-auto">
                 Open in mail client
+                <Icon icon={ArrowUpRight} size="control" />
               </button>
 
-              <p className="text-sm text-[var(--text-faint)] leading-relaxed">
-                This opens your own mail app with the message pre-filled. Or write directly to{' '}
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="text-[var(--accent)] hover:underline"
-                >
+              <p className="text-[0.875rem] leading-relaxed text-[var(--text-faint)]">
+                This composes the message and opens it in your own mail app. Prefer to write
+                directly? Email{' '}
+                <a href={`mailto:${profile.email}`} className="text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline">
                   {profile.email}
                 </a>
                 .

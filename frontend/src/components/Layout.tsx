@@ -1,8 +1,20 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sun, Moon, Code2 } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Sun,
+  Moon,
+  Github,
+  Linkedin,
+  Code2,
+  ArrowDownToLine,
+  Mail,
+} from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import LeetCodeStats from './LeetCodeStats';
+import Icon from './Icon';
+import { profile } from '../data/profile';
 
 const navItems = [
   { name: 'Home', path: '/' },
@@ -14,53 +26,89 @@ const navItems = [
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Route change should always close the mobile sheet.
   useEffect(() => {
     setIsMenuOpen(false);
-  }, [location]);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const main = document.querySelector('main');
+    const footer = document.querySelector('footer');
+
+    if (isMenuOpen) {
+      main?.setAttribute('inert', '');
+      footer?.setAttribute('inert', '');
+      document.body.style.overflow = 'hidden';
+      drawerRef.current?.querySelector<HTMLElement>('a, button')?.focus();
+    } else {
+      main?.removeAttribute('inert');
+      footer?.removeAttribute('inert');
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      main?.removeAttribute('inert');
+      footer?.removeAttribute('inert');
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        requestAnimationFrame(() => menuButtonRef.current?.focus());
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isMenuOpen]);
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    requestAnimationFrame(() => menuButtonRef.current?.focus());
+  };
 
   const linkClass = (isActive: boolean) =>
-    `label transition-colors duration-150 py-2 ${
+    `relative inline-flex min-h-[44px] items-center py-2 text-[0.875rem] transition-colors duration-150 ${
       isActive
-        ? 'text-[var(--accent)]'
-        : 'text-[var(--text-soft)] hover:text-[var(--accent)]'
+        ? 'text-[var(--text)] after:absolute after:inset-x-0 after:bottom-1 after:h-px after:bg-[var(--accent)]'
+        : 'text-[var(--text-soft)] hover:text-[var(--text)]'
     }`;
 
   const themeButton =
-    'h-10 w-10 flex items-center justify-center rounded-sm text-[var(--text-soft)] hover:text-[var(--accent)] hover:bg-[var(--bg-sunken)] transition-colors duration-150';
+    'flex h-11 w-11 items-center justify-center border border-[var(--rule-strong)] text-[var(--text-soft)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)]';
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-300">
-      <header
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[var(--bg-raised)]/90 backdrop-blur-md border-b border-[var(--rule)]'
-            : 'bg-transparent'
-        }`}
+    <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)]">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:border focus:border-[var(--accent)] focus:bg-[var(--bg)] focus:px-4 focus:py-3 focus:text-sm focus:text-[var(--text)]"
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="flex justify-between items-center h-16">
+        Skip to content
+      </a>
+
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--rule)] bg-[var(--bg)]">
+        <div className="container-editorial">
+          <div className="flex h-[68px] items-center justify-between">
             <Link
               to="/"
-              className="flex items-center gap-2 font-display text-xl text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+              className="group flex items-center gap-3 py-3 text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
             >
-              <Code2 className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-              <span>Neeraj Kumhar</span>
+              <span className="text-[0.75rem] font-semibold tracking-wide text-[var(--text-faint)]">NK</span>
+              <span className="font-display text-[1.35rem] leading-none tracking-tight">
+                Neeraj Kumhar
+              </span>
             </Link>
 
-            <div className="hidden md:flex items-center gap-7">
+            <div className="hidden items-center gap-7 md:flex">
               <nav aria-label="Primary">
-                <ul className="flex items-center gap-7">
+                <ul className="flex items-center gap-6">
                   {navItems.map((item) => (
                     <li key={item.name}>
                       <Link
@@ -77,34 +125,46 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
               <LeetCodeStats />
 
-              <button type="button" onClick={toggleTheme} className={themeButton} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className={themeButton}
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+              >
                 {theme === 'light' ? (
-                  <Moon className="h-4 w-4" aria-hidden="true" />
+                  <Icon icon={Moon} size="control" />
                 ) : (
-                  <Sun className="h-4 w-4" aria-hidden="true" />
+                  <Icon icon={Sun} size="control" />
                 )}
               </button>
             </div>
 
-            <div className="md:hidden flex items-center gap-1">
-              <button type="button" onClick={toggleTheme} className={themeButton} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>
+            <div className="flex items-center gap-2 md:hidden">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className={themeButton}
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+              >
                 {theme === 'light' ? (
-                  <Moon className="h-4 w-4" aria-hidden="true" />
+                  <Icon icon={Moon} size="control" />
                 ) : (
-                  <Sun className="h-4 w-4" aria-hidden="true" />
+                  <Icon icon={Sun} size="control" />
                 )}
               </button>
               <button
+                ref={menuButtonRef}
                 type="button"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                onClick={() => (isMenuOpen ? closeMenu() : setIsMenuOpen(true))}
                 aria-expanded={isMenuOpen}
+                aria-controls="mobile-menu"
                 aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
                 className={themeButton}
               >
                 {isMenuOpen ? (
-                  <X className="h-5 w-5" aria-hidden="true" />
+                  <Icon icon={X} size="control" />
                 ) : (
-                  <Menu className="h-5 w-5" aria-hidden="true" />
+                  <Icon icon={Menu} size="control" />
                 )}
               </button>
             </div>
@@ -112,19 +172,23 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden bg-[var(--bg-raised)] border-b border-[var(--rule)]">
-            <div className="px-5 sm:px-8 py-3">
+          <div
+            ref={drawerRef}
+            id="mobile-menu"
+            className="absolute inset-x-0 top-full h-[calc(100vh-68px)] overflow-y-auto border-t border-[var(--rule)] bg-[var(--bg)] md:hidden"
+          >
+            <div className="container-editorial py-8">
               <nav aria-label="Mobile">
-                <ul className="space-y-1">
+                <ul>
                   {navItems.map((item) => (
-                    <li key={item.name}>
+                    <li key={item.name} className="border-b border-[var(--rule)]">
                       <Link
                         to={item.path}
                         aria-current={location.pathname === item.path ? 'page' : undefined}
-                        className={`block label px-3 py-3 rounded-sm transition-colors duration-150 ${
+                        className={`flex items-center py-4 text-[1.0625rem] transition-colors duration-150 ${
                           location.pathname === item.path
-                            ? 'text-[var(--accent)] bg-[var(--bg-sunken)]'
-                            : 'text-[var(--text-soft)] hover:text-[var(--accent)]'
+                            ? 'text-[var(--accent)]'
+                            : 'text-[var(--text)] hover:text-[var(--accent)]'
                         }`}
                       >
                         {item.name}
@@ -133,27 +197,76 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                   ))}
                 </ul>
               </nav>
-              <div className="px-3 py-3">
+
+              <div className="mt-8 flex items-center justify-between">
                 <LeetCodeStats />
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] hover:text-[var(--accent)]"
+                >
+                  <Icon icon={Mail} />
+                  Email
+                </a>
               </div>
             </div>
           </div>
         )}
       </header>
 
-      <main className="pt-16">
-        {children}
-      </main>
+      <main id="main" tabIndex={-1} className="flex-1 pt-[68px]">{children}</main>
 
-      <footer className="bg-[var(--bg-sunken)] border-t border-[var(--rule)]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-2">
-              <Code2 className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-              <span className="font-display text-lg">Neeraj Kumhar</span>
+      <footer className="border-t border-[var(--rule)]">
+        <div className="container-editorial py-12 md:py-16">
+          <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
+            <div>
+              <Link
+                to="/"
+                className="font-display text-3xl leading-none tracking-tight transition-colors duration-150 hover:text-[var(--accent)] md:text-4xl"
+              >
+                Neeraj Kumhar
+              </Link>
+              <p className="mt-3 text-[0.875rem] text-[var(--text-soft)]">
+                Full-stack developer. {profile.location}. {profile.availability}.
+              </p>
             </div>
-            <p className="label text-[var(--text-faint)]">
-              &copy; {new Date().getFullYear()} Neeraj Kumhar. All rights reserved.
+
+            <div className="flex flex-col gap-3 md:items-end">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex min-h-[44px] items-center gap-2 text-[0.9375rem] text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
+              >
+                <Icon icon={Mail} />
+                {profile.email}
+              </a>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {[
+                  { label: 'GitHub', href: profile.links.github, icon: Github, external: true },
+                  { label: 'LinkedIn', href: profile.links.linkedin, icon: Linkedin, external: true },
+                  { label: 'LeetCode', href: profile.links.leetcode, icon: Code2, external: true },
+                  { label: 'Resume', href: profile.resume, icon: ArrowDownToLine, external: false },
+                ].map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    {...(link.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : { download: true })}
+                    className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
+                  >
+                    <Icon icon={link.icon} />
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 flex flex-col justify-between gap-2 border-t border-[var(--rule)] pt-5 sm:flex-row">
+            <p className="text-[0.8125rem] text-[var(--text-faint)]">
+              &copy; {new Date().getFullYear()} Neeraj Kumhar
+            </p>
+            <p className="text-[0.8125rem] text-[var(--text-faint)]">
+              Built with React &amp; Vite
             </p>
           </div>
         </div>

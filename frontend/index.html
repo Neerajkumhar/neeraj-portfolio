@@ -3,28 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Neeraj Kumhar — full-stack developer building real-time and e-commerce systems with React, Node.js, and PostgreSQL. Jodhpur, India, remote ready." />
-    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17171a" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Neeraj Kumhar — full-stack developer building real-time systems, multi-vendor commerce, and fast web apps with React, Next.js, Node.js, and PostgreSQL. Jodhpur, Rajasthan, remote ready."
+    />
+    <meta name="theme-color" content="#19191B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F2EFE9" media="(prefers-color-scheme: light)" />
+    <meta name="author" content="Neeraj Kumhar" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Neeraj Kumhar — Full-Stack Developer" />
-    <meta property="og:description" content="Real-time systems, multi-vendor e-commerce, and dashboards built with React, Node.js, and PostgreSQL." />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:site_name" content="Neeraj Kumhar" />
+    <meta property="og:title" content="Neeraj Kumhar — Full-Stack Developer building real-time systems and multi-vendor commerce" />
+    <meta
+      property="og:description"
+      content="Production web applications: real-time systems, multi-vendor commerce, and performance work with React, Next.js, Node.js, and PostgreSQL."
+    />
+    <meta property="og:image" content="/img/profile.webp" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Portrait of Neeraj Kumhar" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Neeraj Kumhar — Full-Stack Developer building real-time systems and multi-vendor commerce" />
+    <meta
+      name="twitter:description"
+      content="Production web applications: real-time systems, multi-vendor commerce, and performance work with React, Next.js, Node.js, and PostgreSQL."
+    />
+    <meta name="twitter:image" content="/img/profile.webp" />
+    <meta name="twitter:image:alt" content="Portrait of Neeraj Kumhar" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Neeraj Kumhar — Full-Stack Developer</title>
+    <title>Neeraj Kumhar — Full-Stack Developer | Real-time systems & multi-vendor commerce</title>
     <script>
-      // Applied before paint so a dark-mode reload never flashes light
+      // Applied before paint so the primary dark theme never flashes light.
       (function () {
         try {
-          var stored = localStorage.getItem('theme');
-          if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          if (localStorage.getItem('theme') !== 'light') {
             document.documentElement.classList.add('dark');
           }
+        } catch (e) {}
+      })();
+      // Canonical and og:url are set from VITE_SITE_URL so a shared link
+      // resolves to the real deployment without hardcoding a domain.
+      (function () {
+        try {
+          var meta = document.querySelector('meta[name="site-url"]');
+          var base = meta && meta.getAttribute('content');
+          if (!base || base.indexOf('http') !== 0) return;
+          var url = base.replace(/\/$/, '') + window.location.pathname;
+          var link = document.createElement('link');
+          link.rel = 'canonical';
+          link.href = url;
+          document.head.appendChild(link);
+          var og = document.createElement('meta');
+          og.setAttribute('property', 'og:url');
+          og.setAttribute('content', url);
+          document.head.appendChild(og);
+          document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]').forEach(function (m) {
+            var v = m.getAttribute('content');
+            if (v && v.indexOf('http') !== 0) m.setAttribute('content', base.replace(/\/$/, '') + v);
+          });
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
+    <!--
+      DIRECTION CONTRACT
+      THESIS: An editorial working record, not a landing-page hero; Swiss ledger discipline replaces the generic portrait-plus-cards portfolio.
+      OWN-WORLD: Ink #19191B ground, warm #F2EFE9 type, #F15A24 signal accent, hairline rules, Instrument Serif display, DM Sans text, IBM Plex Mono metadata, square geometry, one system-trace diagram.
+      STORY: A visitor meets the developer, sees proof in six shipped builds and real numbers, then opens the resume or writes.
+      FIRST VIEWPORT: Mono rail; oversized "Neeraj Kumhar" with italic surname; live-systems line; proof metrics; two CTAs; 4:5 portrait plate right with a technical caption; the signal rail beneath.
+      FORM: Brief-pinned editorial ledger; the direction roll is superseded by the explicit client brief.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+    -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

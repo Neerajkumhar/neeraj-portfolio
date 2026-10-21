@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getPostById, getPostsByDate } from '../data/blog';
+import { usePageTitle } from '../hooks/usePageTitle';
+import Icon from '../components/Icon';
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -13,9 +15,18 @@ const formatDate = (iso: string) =>
 const stripLeadingTitle = (markdown: string) =>
   markdown.replace(/^\s*#\s+.*(?:\r?\n)+/, '');
 
+const markdownComponents: Components = {
+  pre: ({ children }) => (
+    <pre tabIndex={0}>
+      {children}
+    </pre>
+  ),
+};
+
 const BlogPost: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const post = getPostById(id);
+  usePageTitle(post ? `${post.title} — Neeraj Kumhar` : 'Post not found — Neeraj Kumhar');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -27,19 +38,18 @@ const BlogPost: React.FC = () => {
 
   if (!post) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center px-5 sm:px-8">
-        <div className="text-center">
-          <p className="label text-[var(--text-faint)] mb-3">404</p>
-          <h1 className="font-display text-3xl mb-3">Post not found</h1>
-          <p className="text-[var(--text-soft)] mb-8">
-            That article doesn&apos;t exist or has been moved.
+      <div className="container-editorial flex min-h-[60vh] flex-col justify-center py-20">
+          <h1 className="display-lg">Article not found</h1>
+          <p className="measure mt-5 text-[var(--text-soft)]">
+            This article doesn&rsquo;t exist or has been removed.
           </p>
-          <Link
-            to="/blog"
-            className="inline-flex items-center px-5 py-2.5 border border-[var(--rule-strong)] text-[var(--text)] rounded-sm hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150 text-sm font-medium"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link to="/blog" className="btn-primary">
+            <Icon icon={ArrowLeft} size="control" />
             All articles
+          </Link>
+          <Link to="/projects" className="btn-ghost">
+            See the projects
           </Link>
         </div>
       </div>
@@ -48,63 +58,73 @@ const BlogPost: React.FC = () => {
 
   return (
     <div className="animate-fade-in">
-      <article className="max-w-3xl mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-12">
+      <div className="container-editorial pt-10 sm:pt-14">
         <Link
           to="/blog"
-          className="inline-flex items-center py-1 label text-[var(--text-faint)] hover:text-[var(--accent)] transition-colors duration-150 mb-8"
+          className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
         >
-          <ArrowLeft className="mr-2 h-3.5 w-3.5" />
+          <Icon icon={ArrowLeft} />
           All articles
         </Link>
 
-        <header className="pb-8 border-b border-[var(--rule)]">
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.12]">
-            {post.title}
-          </h1>
+        <article className="mx-auto max-w-[46rem] pt-8 sm:pt-12">
+          <header>
+            <p className="text-[0.8125rem] text-[var(--text-faint)]">
+              {formatDate(post.date)} &middot; {post.readTime} min read
+            </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="label text-[var(--text-faint)]">{formatDate(post.date)}</span>
-            <span className="label text-[var(--text-faint)]">{post.readTime} min read</span>
-            {post.tags.map((tag) => (
-              <span key={tag} className="label text-[var(--text-faint)]">
-                {tag}
-              </span>
-            ))}
+            <h1 className="display-lg mt-4">{post.title}</h1>
+            <p className="measure mt-4 text-[var(--text-soft)]">{post.excerpt}</p>
+          </header>
+
+          {post.image && (
+            <img
+              src={post.image}
+              alt={post.title}
+              className="mt-8 aspect-[16/9] w-full border border-[var(--rule)] object-cover"
+            />
+          )}
+
+          <div className="prose-body mt-10">
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+              {stripLeadingTitle(post.content)}
+            </ReactMarkdown>
           </div>
-        </header>
 
-        {post.image && (
-          <img
-            src={post.image}
-            alt={post.title}
-            className="mt-10 w-full h-52 sm:h-72 object-cover rounded-sm"
-          />
-        )}
-
-        <div className="prose-body mt-12 max-w-prose">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{stripLeadingTitle(post.content)}</ReactMarkdown>
-        </div>
-      </article>
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--rule)] pt-5">
+            <span className="text-[0.8125rem] text-[var(--text-faint)]">Neeraj Kumhar</span>
+            <Link
+              to="/contact"
+              className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline"
+            >
+              Get in touch
+              <Icon icon={ArrowRight} />
+            </Link>
+          </div>
+        </article>
+      </div>
 
       {relatedPosts.length > 0 && (
-        <section className="border-t border-[var(--rule)]">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8 py-14">
-            <h2 className="label text-[var(--text-faint)] pb-4 border-b border-[var(--rule)]">
-              Read next
-            </h2>
+        <section className="container-editorial section">
+          <h2 className="display-md">Read next</h2>
+          <div className="mt-5 border-b border-[var(--rule)]">
             {relatedPosts.map((related) => (
               <Link
                 key={related.id}
                 to={`/blog/${related.id}`}
-                className="group block py-6 border-b border-[var(--rule)] last:border-b-0"
+                className="grid grid-cols-12 gap-x-6 gap-y-2 border-t border-[var(--rule)] py-6"
               >
-                <p className="label text-[var(--text-faint)]">{formatDate(related.date)}</p>
-                <h3 className="font-display text-lg mt-1.5 group-hover:text-[var(--accent)] transition-colors duration-150">
-                  {related.title}
-                </h3>
-                <p className="mt-2 text-[var(--text-soft)] text-[0.95rem] leading-relaxed">
-                  {related.excerpt}
-                </p>
+                <div className="col-span-12 md:col-span-8">
+                  <h3 className="display-sm transition-colors duration-150 hover:text-[var(--accent)]">
+                    {related.title}
+                  </h3>
+                  <p className="mt-2 text-[0.9375rem] text-[var(--text-soft)]">
+                    {related.excerpt}
+                  </p>
+                </div>
+                <span className="col-span-12 text-[0.8125rem] text-[var(--text-faint)] md:col-span-4 md:text-right">
+                  {formatDate(related.date)}
+                </span>
               </Link>
             ))}
           </div>

@@ -1,196 +1,253 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowDownToLine, Github, Linkedin, Mail, MapPin, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ArrowDownToLine, Github, Linkedin, Mail } from 'lucide-react';
 import { profile, stats, capabilities, featuredProjects } from '../data/profile';
+import { getPostsByDate } from '../data/blog';
+import { usePageTitle } from '../hooks/usePageTitle';
+import Icon from '../components/Icon';
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 
 const socials = [
-  { href: profile.links.github, icon: Github, label: 'GitHub' },
-  { href: profile.links.linkedin, icon: Linkedin, label: 'LinkedIn' },
-  { href: `mailto:${profile.email}`, icon: Mail, label: 'Email' },
+  { href: profile.links.github, label: 'GitHub', icon: Github, external: true },
+  { href: profile.links.linkedin, label: 'LinkedIn', icon: Linkedin, external: true },
+  { href: `mailto:${profile.email}`, label: 'Email', icon: Mail, external: false },
 ];
 
 const Home: React.FC = () => {
+  usePageTitle('Neeraj Kumhar — Full-Stack Developer');
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  const latestPosts = getPostsByDate().slice(0, 2);
+
   return (
     <div className="animate-fade-in">
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-16 sm:pt-28 sm:pb-20">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16 items-center">
-          <div>
-            <p className="label text-[var(--accent)]">Hello, I&rsquo;m</p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight mt-4">
-              {profile.name}
-            </h1>
-            <p className="font-display text-xl sm:text-2xl text-[var(--text-soft)] mt-4">
-              {profile.title}
+      <section className="container-editorial pt-14 sm:pt-20">
+        <div className="grid grid-cols-12 gap-y-10 lg:gap-x-12">
+          <div className="col-span-12 flex flex-col justify-center lg:col-span-8">
+            <h1 className="display-xl">Neeraj Kumhar</h1>
+            <p className="mt-5 text-[1.0625rem] text-[var(--text-soft)] sm:text-[1.15rem]">
+              Full-stack developer &middot; Jodhpur, India
             </p>
 
-            <p className="mt-7 text-lg text-[var(--text-soft)] max-w-prose leading-relaxed">
-              {profile.summary}
+            <p className="statement mt-8 max-w-[30ch] text-[var(--text)]">
+              I build the parts of a product that have to hold up under real load.
+            </p>
+
+            <p className="measure mt-6 text-[var(--text-soft)]">
+              Production web applications in the MERN and Next.js ecosystems &mdash; real-time
+              systems, multi-vendor commerce, and the performance work that keeps them fast. Three
+              years in, currently available for remote and freelance work.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link
-                to="/projects"
-                className="inline-flex items-center px-5 py-2.5 bg-[var(--accent-solid)] text-white rounded-sm hover:bg-[var(--accent-hover)] transition-colors duration-150 text-sm font-medium"
-              >
+              <Link to="/projects" className="btn-primary">
                 View projects
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                <Icon icon={ArrowRight} size="control" />
               </Link>
-              <a
-                href={profile.resume}
-                download
-                className="inline-flex items-center px-5 py-2.5 border border-[var(--rule-strong)] text-[var(--text)] rounded-sm hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150 text-sm font-medium"
-              >
-                <ArrowDownToLine className="mr-2 h-4 w-4" aria-hidden="true" />
+              <a href={profile.resume} download className="btn-ghost">
+                <Icon icon={ArrowDownToLine} size="control" />
                 Download resume
               </a>
             </div>
 
-            <dl className="mt-12 pt-8 border-t border-[var(--rule)] grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="label text-[var(--text-faint)]">{stat.label}</dt>
-                  <dd className="font-display text-3xl mt-1">{stat.value}</dd>
-                </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.external ? '_blank' : undefined}
+                  rel={social.external ? 'noopener noreferrer' : undefined}
+                  className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
+                >
+                  <Icon icon={social.icon} />
+                  {social.label}
+                </a>
               ))}
-            </dl>
+            </div>
           </div>
 
-          <figure>
-            {/* Square source, so `h-auto` with the intrinsic width/height keeps
-                it 1:1 instead of cropping it into a banner. */}
-            <img
-              src={profile.images.portrait.src}
-              alt={profile.images.portrait.alt}
-              width={profile.images.portrait.width}
-              height={profile.images.portrait.height}
-              fetchPriority="high"
-              decoding="async"
-              className="w-full max-w-md h-auto rounded-sm border border-[var(--rule)]"
-            />
-          </figure>
-        </div>
-      </section>
-
-      {/* Capabilities */}
-      <section className="border-y border-[var(--rule)] bg-[var(--bg-sunken)]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-          <p className="label text-[var(--accent)]">What I work on</p>
-          <div className="mt-8 grid gap-10 md:grid-cols-3">
-            {capabilities.map((capability) => (
-              <div key={capability.title}>
-                <h2 className="font-display text-xl">{capability.title}</h2>
-                <p className="mt-3 text-[var(--text-soft)] leading-relaxed">
-                  {capability.body}
-                </p>
-              </div>
-            ))}
+          <div className="col-span-8 sm:col-span-6 lg:col-span-3 lg:col-start-10">
+            <div className="relative">
+              {/* A hairline circle centred on the portrait's top-right, cropped by
+                  the image edge. One geometric mark, tied to the grid by the
+                  same 1px rule used everywhere else. Decorative, so hidden from
+                  assistive tech and pointer events. */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-3 -top-3 hidden h-20 w-20 rounded-full border border-[var(--rule-strong)] lg:block"
+              />
+              <img
+                src={profile.images.portrait.src}
+                alt={profile.images.portrait.alt}
+                width={profile.images.portrait.width}
+                height={profile.images.portrait.height}
+                decoding="async"
+                className="relative aspect-[4/5] w-full border border-[var(--rule)] object-cover object-center"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Selected work */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="section-heading">Selected work</h2>
-          <Link
-            to="/projects"
-            className="label text-[var(--text-soft)] hover:text-[var(--accent)] transition-colors duration-150 inline-flex items-center py-1"
-          >
-            All repositories
-            <ArrowRight className="ml-2 h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
+      <section className="container-editorial mt-12 sm:mt-16">
+        <dl className="flex flex-wrap gap-x-10 gap-y-4 border-y border-[var(--rule)] py-5">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex items-baseline gap-2.5">
+              <dt className="font-display text-2xl leading-none">{stat.value}</dt>
+              <dd className="text-[0.875rem] text-[var(--text-soft)]">{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {featuredProjects.slice(0, 6).map((project) => (
+      <section className="container-editorial section">
+        <h2 className="display-lg max-w-3xl">What I work on.</h2>
+        <p className="measure mt-5 text-[var(--text-soft)]">
+          The work sits where architecture meets the user: live data moving between people,
+          catalogues that stay fast as they grow, and the milliseconds that decide whether a product
+          feels solid.
+        </p>
+
+        <div className="mt-10 border-b border-[var(--rule)]">
+          {capabilities.map((capability) => (
             <article
-              key={project.name}
-              className="bg-[var(--bg-raised)] border border-[var(--rule)] rounded-sm p-5 flex flex-col"
+              key={capability.title}
+              className="grid grid-cols-12 gap-x-6 gap-y-3 border-t border-[var(--rule)] py-7"
             >
-              <h3 className="font-display text-lg">{project.name}</h3>
-              <p className="label text-[var(--accent)] mt-1">{project.type}</p>
-
-              <ul className="mt-4 space-y-2 text-[var(--text-soft)] text-[0.9rem] flex-1">
-                {project.outcomes.map((outcome) => (
-                  <li key={outcome} className="flex gap-3">
-                    <span aria-hidden="true" className="text-[var(--accent)] select-none">
-                      &rsaquo;
-                    </span>
-                    <span>{outcome}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-5 pt-4 border-t border-[var(--rule)] flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="label text-[var(--text-faint)] border border-[var(--rule)] rounded-sm px-2 py-0.5"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              <h3 className="display-sm col-span-12 md:col-span-4">{capability.title}</h3>
+              <p className="col-span-12 text-[0.875rem] text-[var(--text-soft)] md:col-span-8">
+                {capability.body}
+              </p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="border-t border-[var(--rule)] bg-[var(--bg-sunken)]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 text-center">
-          <h2 className="section-heading max-w-2xl mx-auto">
-            Have something that needs shipping?
-          </h2>
-          <p className="mt-5 text-[var(--text-soft)] max-w-prose mx-auto leading-relaxed">
-            I&rsquo;m {profile.availability.toLowerCase()} and take on freelance work. Email is the
-            fastest way to reach me.
-          </p>
+      <section className="container-editorial section pt-0">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          {/* Section transition: a short rule that steps into a square, the
+              same 1px hairline as the ledger. Marks where the selected-work
+              block begins without a label or a divider band. */}
+          <div>
+            <span aria-hidden="true" className="flex items-center gap-2">
+              <span className="block h-px w-10 bg-[var(--rule-strong)]" />
+              <span className="block h-1.5 w-1.5 border border-[var(--rule-strong)]" />
+            </span>
+            <h2 className="display-lg mt-4">Selected projects</h2>
+          </div>
+          <Link
+            to="/projects"
+            className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
+          >
+            All projects
+            <Icon icon={ArrowRight} />
+          </Link>
+        </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        <div className="mt-10 border-b border-[var(--rule)]">
+          {featuredProjects.slice(0, 3).map((project) => (
+            <article
+              key={project.name}
+              className="grid grid-cols-12 gap-x-6 gap-y-3 border-t border-[var(--rule)] py-7"
+            >
+              <div className="col-span-12 md:col-span-4">
+                <h3 className="display-sm">{project.name}</h3>
+                <p className="mt-1.5 text-[0.875rem] text-[var(--text-soft)]">{project.type}</p>
+              </div>
+              <div className="col-span-12 md:col-span-8">
+                <p className="max-w-[62ch] text-[0.9375rem]">{project.outcomes.join(' ')}</p>
+                <p className="mt-3 text-[0.75rem] text-[var(--text-faint)]">
+                  {project.stack.join(' · ')}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+          <p className="mt-5 text-[0.875rem] text-[var(--text-soft)]">
+            Full write-ups for the case studies below are on the{' '}
             <Link
-              to="/contact"
-              className="inline-flex items-center px-5 py-2.5 bg-[var(--accent-solid)] text-white rounded-sm hover:bg-[var(--accent-hover)] transition-colors duration-150 text-sm font-medium"
+              to="/projects"
+              className="text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline"
             >
-              Get in touch
-              <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              projects page
             </Link>
-            <a
-              href={`mailto:${profile.email}`}
-              className="label text-[var(--text-soft)] hover:text-[var(--accent)] transition-colors duration-150 inline-flex items-center py-1"
+            .
+          </p>
+      </section>
+
+      {latestPosts.length > 0 && (
+        <section className="container-editorial section pt-0">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="display-lg">Writing</h2>
+            <Link
+              to="/blog"
+              className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
             >
-              <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
-              {profile.email}
-            </a>
+              All articles
+              <Icon icon={ArrowRight} />
+            </Link>
           </div>
 
-          <div className="mt-10 flex items-center justify-center gap-6">
-            {socials.map(({ href, icon: Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="-m-1.5 p-1.5 text-[var(--text-soft)] hover:text-[var(--accent)] transition-colors duration-150"
-              >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-              </a>
+          <div className="mt-10 grid gap-px border-y border-[var(--rule)] bg-[var(--rule)] md:grid-cols-2">
+            {latestPosts.map((post) => (
+              <article key={post.id} className="bg-[var(--bg)] py-7 md:px-8 md:first:pl-0">
+                <p className="text-[0.8125rem] text-[var(--text-faint)]">
+                  {formatDate(post.date)} &middot; {post.readTime} min read
+                </p>
+                <h3 className="display-sm mt-3">
+                  <Link
+                    to={`/blog/${post.id}`}
+                    className="inline-block py-2.5 transition-colors duration-150 hover:text-[var(--accent)]"
+                  >
+                    {post.title}
+                  </Link>
+                </h3>
+                <p className="mt-3 text-[0.875rem] text-[var(--text-soft)]">{post.excerpt}</p>
+              </article>
             ))}
           </div>
+        </section>
+      )}
 
-          <p className="mt-8 inline-flex items-center gap-2 label text-[var(--text-faint)]">
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-            {profile.location}
-            <span aria-hidden="true">&middot;</span>
-            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-            {profile.availability}
-          </p>
+      <section className="border-t border-[var(--rule)] bg-[var(--bg-sunken)]">
+        <div className="container-editorial section">
+          <div className="grid grid-cols-12 items-center gap-y-10">
+            <div className="col-span-12 lg:col-span-7">
+              <h2 className="display-lg">Have something that needs shipping?</h2>
+              <p className="measure mt-5 text-[var(--text-soft)]">
+                I&rsquo;m open to remote roles and freelance projects. Email is the fastest way to
+                reach me, and I reply to everything.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a href={`mailto:${profile.email}`} className="btn-primary">
+                  Start a conversation
+                  <Icon icon={ArrowUpRight} size="control" />
+                </a>
+                <Link to="/contact" className="btn-ghost">
+                  Contact page
+                </Link>
+              </div>
+            </div>
+
+            <div className="col-span-12 lg:col-span-4 lg:col-start-9">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex min-h-[44px] items-center gap-2 text-[0.9375rem] text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
+              >
+                <Icon icon={Mail} />
+                {profile.email}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </div>
