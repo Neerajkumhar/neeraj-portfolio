@@ -1,12 +1,8 @@
-/* Latin-only subsets: the site has no Cyrillic/Greek/Vietnamese copy, and
-   importing the full `400.css` pulls ~30 unused woff2 files into the bundle. */
-@import '@fontsource/dm-sans/latin-400.css';
-@import '@fontsource/dm-sans/latin-500.css';
-@import '@fontsource/dm-sans/latin-600.css';
-@import '@fontsource/instrument-serif/latin-400.css';
-@import '@fontsource/instrument-serif/latin-400-italic.css';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
-@import '@fontsource/ibm-plex-mono/latin-500.css';
+/* Latin-only Inter subsets keep the bundle small and the typography uniform. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
 
 @tailwind base;
 @tailwind components;
@@ -14,41 +10,26 @@
 
 @layer base {
   :root {
-    --bg: #f2efe9;
-    --bg-raised: #faf8f3;
-    --bg-sunken: #e8e4db;
-    --text: #19191b;
-    --text-soft: #55514b;
-    --text-faint: #635e57;
-    --rule: #d8d2c6;
-    --rule-strong: #bdb5a7;
-    --accent: #b23c08;
-    --accent-solid: #b23c08;
-    --accent-hover: #8f2f05;
-    --on-accent: #fffaf4;
-    --diff-easy: #15803d;
-    --diff-medium: #a16207;
-    --diff-hard: #b91c1c;
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --glass: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --text: #1d1d1f;
+    --text-soft: #6e6e73;
+    --text-faint: #86868b;
+    --rule: rgba(29, 29, 31, 0.10);
+    --rule-strong: rgba(29, 29, 31, 0.16);
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --on-accent: #ffffff;
+    --accent-solid: var(--accent);
+    --shadow-glass: 0 10px 40px rgba(0, 0, 0, 0.06);
+    --diff-easy: #2e7d5b;
+    --diff-medium: #a36a00;
+    --diff-hard: #c0392b;
+    --bg-raised: rgba(255, 255, 255, 0.72);
+    --bg-sunken: #eef0f3;
     color-scheme: light;
-  }
-
-  .dark {
-    --bg: #19191b;
-    --bg-raised: #202023;
-    --bg-sunken: #141416;
-    --text: #f2efe9;
-    --text-soft: #aaa5a0;
-    --text-faint: #8c8781;
-    --rule: #2c2c30;
-    --rule-strong: #3d3d42;
-    --accent: #f15a24;
-    --accent-solid: #f15a24;
-    --accent-hover: #ff6a33;
-    --on-accent: #19191b;
-    --diff-easy: #4ade80;
-    --diff-medium: #facc15;
-    --diff-hard: #f87171;
-    color-scheme: dark;
   }
 
   html {
@@ -57,23 +38,28 @@
   }
 
   body {
+    min-height: 100vh;
+    overflow-x: hidden;
     background-color: var(--bg);
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, rgba(255, 255, 255, 0.95), transparent 65%),
+      radial-gradient(50rem 30rem at -10% 15%, rgba(0, 113, 227, 0.04), transparent 65%);
+    background-attachment: fixed;
     color: var(--text);
     font-family: theme('fontFamily.sans');
     font-size: 1.0625rem;
-    line-height: 1.65;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 200ms ease, color 200ms ease;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: theme('fontFamily.display');
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-family: theme('fontFamily.sans');
+    font-weight: 600;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -84,6 +70,7 @@
   input,
   textarea {
     caret-color: var(--accent);
+    font-family: inherit;
   }
 
   ::selection {
@@ -120,7 +107,7 @@
 @layer components {
   .container-editorial {
     width: 100%;
-    max-width: 78rem;
+    max-width: 72rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -137,42 +124,61 @@
     }
   }
 
+  .glass-panel,
+  .glass-pill {
+    background-color: var(--glass);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-panel {
+    border-radius: 28px;
+  }
+
+  .glass-pill {
+    border-radius: 9999px;
+  }
+
   .display-xl {
-    font-family: theme('fontFamily.display');
-    font-size: clamp(2.75rem, 6.4vw, 4.75rem);
-    line-height: 0.95;
-    letter-spacing: -0.028em;
+    font-family: theme('fontFamily.sans');
+    font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    font-weight: 700;
   }
 
   .display-lg {
-    font-family: theme('fontFamily.display');
-    font-size: clamp(1.95rem, 3.6vw, 3rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-family: theme('fontFamily.sans');
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    font-weight: 600;
   }
 
   .display-md {
-    font-family: theme('fontFamily.display');
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+    font-family: theme('fontFamily.sans');
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    font-weight: 600;
   }
 
   .display-sm {
-    font-family: theme('fontFamily.display');
-    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    font-family: theme('fontFamily.sans');
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
     line-height: 1.25;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    font-weight: 600;
   }
 
-  /* Editorial statements: serif used for a sentence rather than a heading, so
-     the display face carries voice across the page instead of only at the top
-     of each section. Sits one step below display-md and reads as prose. */
   .statement {
-    font-family: theme('fontFamily.display');
-    font-size: clamp(1.35rem, 2vw, 1.75rem);
-    line-height: 1.3;
-    letter-spacing: -0.012em;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--text-soft);
     text-wrap: balance;
   }
 
@@ -180,99 +186,69 @@
     max-width: 68ch;
   }
 
-  /* A ledger row that opens. The diagonal is drawn from two hairlines, the
-     same 1px weight as every other rule, so the hover state belongs to the
-     world rather than importing an icon or a shadow. Pure geometry, no color
-     until the row is active. */
   .ledger-row {
     position: relative;
-    transition: background-color 150ms ease;
+    border-radius: 20px;
+    transition: background-color 200ms ease, transform 200ms ease;
   }
 
-  .ledger-row::after {
-    content: '';
-    position: absolute;
-    top: 1.5rem;
-    right: 0.35rem;
-    width: 0.7rem;
-    height: 0.7rem;
-    border-top: 1px solid var(--rule-strong);
-    border-right: 1px solid var(--rule-strong);
-    opacity: 0;
-    transform: translate(-3px, 3px);
-    transition: opacity 150ms ease, transform 150ms ease, border-color 150ms ease;
+  .ledger-row:hover {
+    background-color: rgba(255, 255, 255, 0.55);
+    transform: translateY(-1px);
   }
 
-  .ledger-row:hover::after {
-    opacity: 1;
-    transform: translate(0, 0);
-    border-color: var(--accent);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ledger-row::after {
-      transition: opacity 150ms ease;
-      transform: none;
-    }
-    .ledger-row:hover::after {
-      transform: none;
-    }
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    min-height: 2.9rem;
-    padding: 0.7rem 1.25rem;
-    background-color: var(--accent-solid);
-    color: var(--on-accent);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    line-height: 1;
-    border: 1px solid var(--accent-solid);
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-  }
-
-  .btn-primary:hover {
-    background-color: var(--accent-hover);
-    border-color: var(--accent-hover);
-  }
-
+  .btn-primary,
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    min-height: 2.9rem;
-    padding: 0.7rem 1.25rem;
-    background-color: transparent;
-    color: var(--text);
-    font-size: 0.8125rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
     font-weight: 500;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
     line-height: 1;
-    border: 1px solid var(--rule-strong);
-    transition: border-color 150ms ease, color 150ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .btn-primary {
+    background-color: var(--accent-solid);
+    color: var(--on-accent);
+    border: 1px solid var(--accent-solid);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background-color: rgba(255, 255, 255, 0.55);
+    color: var(--text);
+    border: 1px solid var(--rule);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   .btn-ghost:hover {
     border-color: var(--accent);
     color: var(--accent);
+    transform: translateY(-1px);
   }
 
   .field {
     width: 100%;
-    background-color: transparent;
-    border: 0;
-    border-bottom: 1px solid var(--rule-strong);
-    border-radius: 0;
-    padding: 0.85rem 0;
+    min-height: 3.25rem;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 0.85rem 1rem;
     color: var(--text);
     font-size: 1rem;
-    transition: border-color 150ms ease;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
   }
 
   .field::placeholder {
@@ -281,18 +257,29 @@
 
   .field:focus {
     outline: none;
-    border-bottom-color: var(--accent);
-    box-shadow: 0 1px 0 0 var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
   }
 
   .section {
-    padding-block: 3.75rem;
+    padding-block: 4rem;
   }
 
   @media (min-width: 768px) {
     .section {
-      padding-block: 5.5rem;
+      padding-block: 7rem;
     }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 
   .prose-body {
@@ -310,19 +297,19 @@
   }
 
   .prose-body h2 {
-    font-family: theme('fontFamily.display');
+    font-family: theme('fontFamily.sans');
     font-size: clamp(1.5rem, 2.4vw, 1.9rem);
     line-height: 1.2;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.03em;
     margin: 2.2em 0 0.65em;
     color: var(--text);
   }
 
   .prose-body h3 {
-    font-family: theme('fontFamily.display');
+    font-family: theme('fontFamily.sans');
     font-size: 1.3rem;
     line-height: 1.25;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     margin: 1.9em 0 0.55em;
     color: var(--text);
   }
@@ -355,12 +342,14 @@
     font-size: 0.85em;
     background-color: var(--bg-sunken);
     border: 1px solid var(--rule);
+    border-radius: 6px;
     padding: 0.08em 0.35em;
   }
 
   .prose-body pre {
-    background-color: var(--bg-sunken);
+    background-color: #f7f8fa;
     border: 1px solid var(--rule);
+    border-radius: 18px;
     padding: 1.1rem 1.25rem;
     margin-bottom: 1.5em;
     overflow-x: auto;
@@ -386,13 +375,13 @@
   }
 
   .prose-body blockquote {
-    border-left: 1px solid var(--rule-strong);
+    border-left: 2px solid var(--accent);
     padding-left: 1.25rem;
     margin: 1.6em 0;
     color: var(--text);
-    font-family: theme('fontFamily.display');
     font-size: 1.35rem;
     line-height: 1.35;
+    font-weight: 500;
   }
 
   .prose-body table {
@@ -435,5 +424,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

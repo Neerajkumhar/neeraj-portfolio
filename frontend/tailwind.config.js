@@ -1,34 +1,32 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        paper: {
-          DEFAULT: '#F2EFE9',
-          raised: '#FAF8F3',
-          sunken: '#E8E4DB',
-        },
+        ground: '#f5f5f7',
+        surface: '#ffffff',
         ink: {
-          DEFAULT: '#19191B',
-          soft: '#55514B',
-          faint: '#635E57',
+          DEFAULT: '#1d1d1f',
+          soft: '#6e6e73',
+          faint: '#86868b',
         },
         rule: {
-          DEFAULT: '#D8D2C6',
-          strong: '#BDB5A7',
+          DEFAULT: 'rgba(29, 29, 31, 0.10)',
+          strong: 'rgba(29, 29, 31, 0.16)',
         },
         accent: {
-          DEFAULT: '#B23C08',
-          hover: '#8F2F05',
-          bright: '#F15A24',
+          DEFAULT: '#0071e3',
+          hover: '#0077ed',
         },
+        easy: '#2e7d5b',
+        medium: '#a36a00',
+        hard: '#c0392b',
       },
       fontFamily: {
-        display: ['Instrument Serif', 'Georgia', 'Cambria', 'serif'],
-        sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       maxWidth: {
         measure: '68ch',

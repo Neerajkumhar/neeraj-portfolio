@@ -7,8 +7,7 @@
       name="description"
       content="Neeraj Kumhar — full-stack developer building real-time systems, multi-vendor commerce, and fast web apps with React, Next.js, Node.js, and PostgreSQL. Jodhpur, Rajasthan, remote ready."
     />
-    <meta name="theme-color" content="#19191B" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F2EFE9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#F5F5F7" />
     <meta name="author" content="Neeraj Kumhar" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Neeraj Kumhar" />
@@ -32,14 +31,6 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Neeraj Kumhar — Full-Stack Developer | Real-time systems & multi-vendor commerce</title>
     <script>
-      // Applied before paint so the primary dark theme never flashes light.
-      (function () {
-        try {
-          if (localStorage.getItem('theme') !== 'light') {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
       // Canonical and og:url are set from VITE_SITE_URL so a shared link
       // resolves to the real deployment without hardcoding a domain.
       (function () {
@@ -66,13 +57,20 @@
   </head>
   <body>
     <!--
-      DIRECTION CONTRACT
-      THESIS: An editorial working record, not a landing-page hero; Swiss ledger discipline replaces the generic portrait-plus-cards portfolio.
-      OWN-WORLD: Ink #19191B ground, warm #F2EFE9 type, #F15A24 signal accent, hairline rules, Instrument Serif display, DM Sans text, IBM Plex Mono metadata, square geometry, one system-trace diagram.
-      STORY: A visitor meets the developer, sees proof in six shipped builds and real numbers, then opens the resume or writes.
-      FIRST VIEWPORT: Mono rail; oversized "Neeraj Kumhar" with italic surname; live-systems line; proof metrics; two CTAs; 4:5 portrait plate right with a technical caption; the signal rail beneath.
-      FORM: Brief-pinned editorial ledger; the direction roll is superseded by the explicit client brief.
-      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+      DIRECTION CONTRACT — Glass Ledger
+      THESIS: A quiet, white working record. Floating glass surfaces hold real
+      evidence; nothing competes with the person or the work.
+      OWN-WORLD: #F5F5F7 ground, white surfaces, #1D1D1F type, a single
+      #0071E3 accent, translucent glass with blur and hairline borders,
+      Inter throughout, generous rhythm, no second theme.
+      STORY: A visitor meets the developer, sees proof in shipped builds and
+      real numbers, then opens the resume or writes.
+      FIRST VIEWPORT: Floating glass pill nav; oversized headline and role
+      line on the left, framed portrait on the right, two quiet CTAs, and
+      a stat strip beneath.
+      FORM: Minimal Apple-inspired glass, not a decorative gradient shell.
+      FINISH: unreviewed and undocumented is unfinished; this build ends
+      with the finish review, the verdict, DESIGN.md, and verified behavior.
     -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
