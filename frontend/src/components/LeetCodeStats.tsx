@@ -42,14 +42,16 @@ const LeetCodeStats: React.FC = () => {
       >
         <Icon icon={BarChart3} />
         LeetCode
-        <span className="text-[var(--text-faint)]">{STATS.totalSolved} solved</span>
+        <span className="hidden text-[var(--text-faint)] lg:inline">
+          {STATS.totalSolved} solved
+        </span>
       </button>
 
       {isOpen && (
         <div
           role="dialog"
           aria-label="LeetCode statistics"
-          className="absolute right-0 top-full z-50 mt-3 w-64 border border-[var(--rule-strong)] bg-[var(--bg-raised)] p-5"
+          className="glass-panel absolute right-0 top-full z-50 mt-3 w-64 p-5"
         >
           <button
             ref={closeRef}
@@ -58,7 +60,7 @@ const LeetCodeStats: React.FC = () => {
               setIsOpen(false);
               requestAnimationFrame(() => triggerRef.current?.focus());
             }}
-            className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center text-[var(--text-faint)] transition-colors duration-150 hover:text-[var(--text)]"
+            className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-faint)] transition-colors duration-150 hover:text-[var(--text)]"
             aria-label="Close"
           >
             <Icon icon={X} size="control" />
@@ -66,7 +68,7 @@ const LeetCodeStats: React.FC = () => {
 
           <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-[var(--rule)] pb-3 pr-6">
             <span className="text-[0.8125rem] text-[var(--text-faint)]">Total solved</span>
-            <span className="font-mono text-lg text-[var(--text)]">
+            <span className="tabular-nums text-lg text-[var(--text)]">
               {STATS.totalSolved}
             </span>
           </div>
@@ -80,13 +82,13 @@ const LeetCodeStats: React.FC = () => {
               <div key={row.label}>
                 <div className="mb-2 flex items-center justify-between">
                   <span className="text-[0.8125rem] text-[var(--text-faint)]">{row.label}</span>
-                  <span className="font-mono text-xs text-[var(--text-soft)]">
+                  <span className="tabular-nums text-xs text-[var(--text-soft)]">
                     {row.value}
                   </span>
                 </div>
-                <div className="h-1 bg-[var(--rule)]">
+                <div className="h-1.5 overflow-hidden rounded-full bg-[var(--rule)]">
                   <div
-                    className="h-1"
+                    className="h-1.5 rounded-full"
                     style={{
                       width: `${(row.value / STATS.totalSolved) * 100}%`,
                       backgroundColor: row.color,

@@ -3,15 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   Menu,
   X,
-  Sun,
-  Moon,
   Github,
   Linkedin,
   Code2,
   ArrowDownToLine,
   Mail,
 } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
 import LeetCodeStats from './LeetCodeStats';
 import Icon from './Icon';
 import { profile } from '../data/profile';
@@ -26,7 +23,6 @@ const navItems = [
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -75,83 +71,63 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   };
 
   const linkClass = (isActive: boolean) =>
-    `relative inline-flex min-h-[44px] items-center py-2 text-[0.875rem] transition-colors duration-150 ${
+    `relative inline-flex min-h-[44px] items-center py-2 text-[0.8125rem] transition-colors duration-150 ${
       isActive
-        ? 'text-[var(--text)] after:absolute after:inset-x-0 after:bottom-1 after:h-px after:bg-[var(--accent)]'
+        ? 'text-[var(--text)] after:absolute after:inset-x-2 after:bottom-2 after:h-[2px] after:rounded-full after:bg-[var(--accent)]'
         : 'text-[var(--text-soft)] hover:text-[var(--text)]'
     }`;
-
-  const themeButton =
-    'flex h-11 w-11 items-center justify-center border border-[var(--rule-strong)] text-[var(--text-soft)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)]';
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)]">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:border focus:border-[var(--accent)] focus:bg-[var(--bg)] focus:px-4 focus:py-3 focus:text-sm focus:text-[var(--text)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:border focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:px-5 focus:py-3 focus:text-sm focus:text-[var(--text)]"
       >
         Skip to content
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--rule)] bg-[var(--bg)]">
+      <header className="fixed inset-x-0 top-4 z-50">
         <div className="container-editorial">
-          <div className="flex h-[68px] items-center justify-between">
+          <div className="glass-pill flex min-h-[60px] items-center justify-between gap-3 px-4 sm:px-5">
             <Link
               to="/"
-              className="group flex items-center gap-3 py-3 text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
+              className="group flex items-center gap-2.5 py-2 text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
             >
-              <span className="text-[0.75rem] font-semibold tracking-wide text-[var(--text-faint)]">NK</span>
-              <span className="font-display text-[1.35rem] leading-none tracking-tight">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--text)] text-[0.6875rem] font-semibold tracking-wide text-white">
+                NK
+              </span>
+              <span className="hidden text-[0.9375rem] font-semibold tracking-[-0.02em] lg:inline">
                 Neeraj Kumhar
               </span>
             </Link>
 
-            <div className="hidden items-center gap-7 md:flex">
-              <nav aria-label="Primary">
-                <ul className="flex items-center gap-6">
-                  {navItems.map((item) => (
-                    <li key={item.name}>
-                      <Link
-                        to={item.path}
-                        aria-current={location.pathname === item.path ? 'page' : undefined}
-                        className={linkClass(location.pathname === item.path)}
-                      >
-                        {item.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+            <nav aria-label="Primary" className="hidden md:block">
+              <ul className="flex items-center gap-1 lg:gap-3">
+                {navItems.map((item) => (
+                  <li key={item.name}>
+                    <Link
+                      to={item.path}
+                      aria-current={location.pathname === item.path ? 'page' : undefined}
+                      className={linkClass(location.pathname === item.path)}
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-              <LeetCodeStats />
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className={themeButton}
-                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="hidden md:block">
+                <LeetCodeStats />
+              </div>
+              <a
+                href={profile.resume}
+                download
+                className="btn-primary hidden min-h-[44px] px-4 text-[0.8125rem] sm:inline-flex"
               >
-                {theme === 'light' ? (
-                  <Icon icon={Moon} size="control" />
-                ) : (
-                  <Icon icon={Sun} size="control" />
-                )}
-              </button>
-            </div>
-
-            <div className="flex items-center gap-2 md:hidden">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className={themeButton}
-                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-              >
-                {theme === 'light' ? (
-                  <Icon icon={Moon} size="control" />
-                ) : (
-                  <Icon icon={Sun} size="control" />
-                )}
-              </button>
+                Résumé
+              </a>
               <button
                 ref={menuButtonRef}
                 type="button"
@@ -159,33 +135,27 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
                 aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-                className={themeButton}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)] md:hidden"
               >
-                {isMenuOpen ? (
-                  <Icon icon={X} size="control" />
-                ) : (
-                  <Icon icon={Menu} size="control" />
-                )}
+                <Icon icon={isMenuOpen ? X : Menu} size="control" />
               </button>
             </div>
           </div>
-        </div>
 
-        {isMenuOpen && (
-          <div
-            ref={drawerRef}
-            id="mobile-menu"
-            className="absolute inset-x-0 top-full h-[calc(100vh-68px)] overflow-y-auto border-t border-[var(--rule)] bg-[var(--bg)] md:hidden"
-          >
-            <div className="container-editorial py-8">
+          {isMenuOpen && (
+            <div
+              ref={drawerRef}
+              id="mobile-menu"
+              className="glass-panel absolute inset-x-4 top-full mt-3 max-h-[calc(100dvh-6rem)] overflow-y-auto p-5 md:hidden"
+            >
               <nav aria-label="Mobile">
                 <ul>
                   {navItems.map((item) => (
-                    <li key={item.name} className="border-b border-[var(--rule)]">
+                    <li key={item.name} className="border-b border-[var(--rule)] last:border-0">
                       <Link
                         to={item.path}
                         aria-current={location.pathname === item.path ? 'page' : undefined}
-                        className={`flex items-center py-4 text-[1.0625rem] transition-colors duration-150 ${
+                        className={`flex min-h-[52px] items-center text-[1rem] transition-colors duration-150 ${
                           location.pathname === item.path
                             ? 'text-[var(--accent)]'
                             : 'text-[var(--text)] hover:text-[var(--accent)]'
@@ -198,8 +168,16 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 </ul>
               </nav>
 
-              <div className="mt-8 flex items-center justify-between">
+              <div className="mt-5 flex flex-col gap-2">
                 <LeetCodeStats />
+                <a
+                  href={profile.resume}
+                  download
+                  className="btn-ghost justify-start text-[0.875rem]"
+                >
+                  <Icon icon={ArrowDownToLine} />
+                  Download résumé
+                </a>
                 <a
                   href={`mailto:${profile.email}`}
                   className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] hover:text-[var(--accent)]"
@@ -209,19 +187,21 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 </a>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </header>
 
-      <main id="main" tabIndex={-1} className="flex-1 pt-[68px]">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 pt-24 sm:pt-28 md:pt-32">
+        {children}
+      </main>
 
-      <footer className="border-t border-[var(--rule)]">
+      <footer className="mt-auto border-t border-[var(--rule)]">
         <div className="container-editorial py-12 md:py-16">
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
             <div>
               <Link
                 to="/"
-                className="font-display text-3xl leading-none tracking-tight transition-colors duration-150 hover:text-[var(--accent)] md:text-4xl"
+                className="display-sm inline-block transition-colors duration-150 hover:text-[var(--accent)]"
               >
                 Neeraj Kumhar
               </Link>
@@ -243,7 +223,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                   { label: 'GitHub', href: profile.links.github, icon: Github, external: true },
                   { label: 'LinkedIn', href: profile.links.linkedin, icon: Linkedin, external: true },
                   { label: 'LeetCode', href: profile.links.leetcode, icon: Code2, external: true },
-                  { label: 'Resume', href: profile.resume, icon: ArrowDownToLine, external: false },
+                  { label: 'Résumé', href: profile.resume, icon: ArrowDownToLine, external: false },
                 ].map((link) => (
                   <a
                     key={link.label}
