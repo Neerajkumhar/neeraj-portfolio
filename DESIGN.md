@@ -1,195 +1,145 @@
 ---
 name: Neeraj Kumhar Portfolio
-description: An editorial working record for a full-stack developer.
+description: A minimal white glass portfolio — the Glass Ledger system.
+direction: Glass Ledger
 colors:
-  ink: "#19191B"
-  ink-raised: "#202023"
-  ink-sunken: "#141416"
-  paper: "#F2EFE9"
-  paper-raised: "#FAF8F3"
-  paper-sunken: "#E8E4DB"
-  text: "#F2EFE9"
-  text-soft: "#AAA5A0"
-  text-faint: "#8C8781"
-  rule: "#2C2C30"
-  rule-strong: "#3D3D42"
-  signal: "#F15A24"
-  signal-hover: "#FF6A33"
-  signal-light: "#B23C08"
-  on-signal: "#19191B"
+  bg: "#F5F5F7"
+  surface: "#FFFFFF"
+  glass: "rgba(255, 255, 255, 0.72)"
+  glass-border: "rgba(255, 255, 255, 0.75)"
+  text: "#1D1D1F"
+  text-soft: "#6E6E73"
+  text-faint: "#86868B"
+  rule: "rgba(29, 29, 31, 0.10)"
+  accent: "#0071E3"
+  accent-hover: "#0077ED"
+  on-accent: "#FFFFFF"
+  shadow-glass: "0 10px 40px rgba(0, 0, 0, 0.06)"
+  diff-easy: "#2E7D5B"
+  diff-medium: "#A36A00"
+  diff-hard: "#C0392B"
 typography:
-  display:
-    fontFamily: "Instrument Serif, Georgia, Cambria, serif"
-    fontSize: "clamp(2.75rem, 6.4vw, 4.75rem)"
-    fontWeight: 400
-    lineHeight: 0.95
-    letterSpacing: "-0.028em"
-  headline:
-    fontFamily: "Instrument Serif, Georgia, Cambria, serif"
-    fontSize: "clamp(1.95rem, 3.6vw, 3rem)"
-    fontWeight: 400
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
-  title:
-    fontFamily: "Instrument Serif, Georgia, Cambria, serif"
-    fontSize: "clamp(1.25rem, 1.6vw, 1.5rem)"
-    fontWeight: 400
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
-  body:
-    fontFamily: "DM Sans, system-ui, -apple-system, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.65
-  label:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    lineHeight: 1.5
-    letterSpacing: "0.01em"
+  family: "Inter"
+  display-tracking: "-0.04em"
+  body-size: "1.0625rem"
+  body-line-height: 1.6
+  mono: "system monospace, code blocks only"
 rounded:
-  none: "0"
-spacing:
-  section-mobile: "3.75rem"
-  section-desktop: "5.5rem"
-  container: "78rem"
-  gutter-mobile: "1.25rem"
-  gutter-tablet: "2rem"
-  gutter-desktop: "2.5rem"
-components:
-  button-primary:
-    backgroundColor: "{colors.signal}"
-    textColor: "{colors.on-signal}"
-    rounded: "{rounded.none}"
-    padding: "0.7rem 1.25rem"
-    height: "2.9rem"
-  button-primary-hover:
-    backgroundColor: "{colors.signal-hover}"
-    textColor: "{colors.on-signal}"
-  button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.text}"
-    rounded: "{rounded.none}"
-    padding: "0.7rem 1.25rem"
-    height: "2.9rem"
-  field:
-    backgroundColor: "transparent"
-    textColor: "{colors.text}"
-    rounded: "{rounded.none}"
-    padding: "0.85rem 0"
+  panel: "28px"
+  pill: "9999px"
+  field: "16px"
 ---
 
 # Design System: Neeraj Kumhar Portfolio
 
 ## Overview
 
-**Creative North Star: "The Working Record"**
+**Creative North Star: "Glass Ledger"**
 
-The portfolio is a working document, not a brochure: the record of a developer who ships, laid out with the discipline of an editorial index. It replaces the portrait-plus-cards portfolio with a Swiss ledger: an oversized serif name, hairline rules, and rows that behave like entries rather than marketing tiles. Every route belongs to one continuous system, so a recruiter can skim the hero, scan the work, and reach the resume without the interface changing voice.
+The portfolio is a clean white record of a developer who ships. White space does the organizing; soft glass surfaces hold the information; near-black Inter type carries the voice. Every route uses the same shell and the same quiet motion, so a visitor can skim the hero, scan the work, and reach the resume without the interface changing character.
 
-The world is dark by default — ink `#19191B` as the ground, warm paper `#F2EFE9` for type, one signal orange `#F15A24` reserved for the primary action, active navigation, link hover, focus, and selection. Instrument Serif carries the display voice; DM Sans does the reading; IBM Plex Mono is limited to genuine technical data: counts, dates, stacks, and repository metadata. Geometry is square. Borders are hairlines. Depth is tonal, not shadowed.
+There is one theme: light. The ground is `#F5F5F7`, panels float at `rgba(255, 255, 255, 0.72)` over `backdrop-filter: blur(20px) saturate(180%)`, and one blue accent (`#0071E3`) marks actions, active navigation, focus, selection, and links. There is no alternate theme, no toggle, and no stored preference.
 
-The restraint is the design. There is no diagram, no coordinate readout, no figure caption, no section numbering: the earlier draft carried all four and they were removed because they signalled craft instead of adding information. The hero is type plus one photograph; the work is a ledger; the interface disappears behind the content.
-
-**Key Characteristics:**
-- Dark ink ground with warm paper text; light theme is a deliberate alternate, not the default.
-- Hairline rules and square edges instead of cards, radii, or shadows.
-- One signal accent, used only where it means "interactive" or "active".
-- Serif display / sans reading / mono data — three roles, never mixed. Mono is never decoration.
-- Ledger rows and asymmetric twelve-column grids; no centered template blocks, no index numbers, no eyebrows.
+**Key characteristics:**
+- One near-white canvas; glass panels and pills are the only elevation.
+- Inter for every display, body, label, and UI string. System monospace appears only inside code blocks.
+- One blue accent, used only where something is interactive or active.
+- 24–32px panel radii and pill-shaped controls; generous space instead of hairline grids.
+- Twelve-column layouts, asymmetry where it helps, and consistent route-to-route rhythm.
 
 ## Colors
 
-A warm neutral paper palette on an ink ground, with one high-chroma signal orange. The light theme swaps the ink and paper roles while keeping the same relationships.
+| Token | Value | Role |
+| --- | --- | --- |
+| `--bg` | `#F5F5F7` | Page ground |
+| `--surface` | `#FFFFFF` | Opaque surface reference |
+| `--glass` | `rgba(255, 255, 255, 0.72)` | Panels, pills, popovers |
+| `--glass-border` | `rgba(255, 255, 255, 0.75)` | Glass edge highlight |
+| `--text` | `#1D1D1F` | Headings, primary copy |
+| `--text-soft` | `#6E6E73` | Supporting copy |
+| `--text-faint` | `#86868B` | Dates, metadata, quiet labels |
+| `--rule` | `rgba(29, 29, 31, 0.10)` | Hairline dividers, field borders |
+| `--accent` | `#0071E3` | Actions, active state, links, focus |
+| `--accent-hover` | `#0077ED` | Hover state for the primary button |
+| `--on-accent` | `#FFFFFF` | Text on the accent fill |
+| `--shadow-glass` | `0 10px 40px rgba(0, 0, 0, 0.06)` | Soft ambient lift |
+| `--diff-easy` | `#2E7D5B` | LeetCode easy difficulty |
+| `--diff-medium` | `#A36A00` | LeetCode medium difficulty |
+| `--diff-hard` | `#C0392B` | LeetCode hard difficulty |
 
-### Primary
-- **Signal Orange** (#F15A24 dark / #B23C08 light): the primary-button fill (ink text on top), the active navigation underline, link and control hover, the focus ring, text selection, and the LeetCode difficulty bars. Nowhere else — not on rails, availability badges, experience periods, headings, or decorative rules.
-- **Signal Hover** (#FF6A33 dark / #8F2F05 light): the hover state for the primary button only.
+The LeetCode difficulty colors are semantic data, not decoration; they are softened from their usual saturated counterparts so they stay calm on white. The body carries a near-invisible ambient wash (white at the top right, blue at 4% opacity at the left edge); it is atmosphere, never a colorful blob.
 
-Light theme sets signal at `#B23C08` so accent text clears 4.5:1 on the sunken ground (`#E8E4DB`), which the lighter `#C2410C` did not.
-
-### Neutral
-- **Ink** (#19191B): the dark ground and the text color in light theme.
-- **Ink Raised** (#202023): popovers, hovered ledger rows, and inputs that need separation without a card.
-- **Ink Sunken** (#141416): the contact close section and code blocks.
-- **Paper** (#F2EFE9): the dark-theme text color and the light-theme ground.
-- **Paper Raised** (#FAF8F3): light-theme popover and hover surface.
-- **Paper Sunken** (#E8E4DB): light-theme code and close section.
-- **Text Soft** (#AAA5A0 dark / #55514B light): body copy that is not the headline.
-- **Text Faint** (#8C8781 dark / #635E57 light): repository metadata, dates, and quiet labels.
-- **Rule** (#2C2C30 dark / #D8D2C6 light): every hairline divider.
-- **Rule Strong** (#3D3D42 dark / #BDB5A7 light): table tops, form underlines, and frame edges.
-
-Contrast targets are verified: text ≥15:1, soft ≥6.8:1, faint ≥4.9:1, signal ≥4.5:1 on the ground, and on-signal ≥4.9:1 on signal.
+Contrast on the white ground: text ≈ 16:1, soft ≈ 5.4:1, faint ≈ 3.5:1 for non-essential metadata, accent ≈ 4.6:1, and white on accent ≈ 4.5:1. Essential text clears WCAG AA; faint is reserved for secondary metadata.
 
 ## Typography
 
-Three roles, each with a job. Display is always Instrument Serif at 400 weight; body is DM Sans; metadata is IBM Plex Mono. No second display face, no italic except the hero surname.
+One family, four loaded weights (400, 500, 600, 700), one display tracking value. Inter is used for display, body, and UI. System monospace is confined to `<code>` and `<pre>` inside article prose, never to labels, numbers, or navigation.
 
-- **Display XL** (`clamp(2.75rem, 6.4vw, 4.75rem)`, 0.95 line-height, -0.028em): the hero name only.
-- **Display LG** (`clamp(1.95rem, 3.6vw, 3rem)`, 1.05, -0.02em): page titles and section headings.
-- **Display MD** (`clamp(1.5rem, 2.4vw, 2rem)`, 1.2): secondary section headings.
-- **Display SM** (`clamp(1.25rem, 1.6vw, 1.5rem)`, 1.25): project, article, and role titles.
-- **Statement** (`clamp(1.35rem, 2vw, 1.75rem)`, 1.3, -0.012em): Instrument Serif carrying a sentence rather than a heading — the hero line and one closing line per route. Used sparingly, so the display face has a voice between the top-of-page headings.
-- **Body** (1.0625rem / 1.65): DM Sans; long copy is capped at 68ch, article prose runs to about 46rem.
-- **Label** (0.75rem / 1.5, 0.01em, sentence case): IBM Plex Mono for counts, dates, stacks, and repository metadata only. Never uppercase-tracked, never decorative.
+- **Display XL** (`clamp(2.75rem, 6.5vw, 5.25rem)`, 0.98 line-height, -0.04em, 700): hero name only.
+- **Display LG** (`clamp(2rem, 4.2vw, 3.5rem)`, 1.04, -0.04em, 600): page titles and section headings.
+- **Display MD** (`clamp(1.5rem, 2.6vw, 2.25rem)`, 1.14, -0.03em, 600): secondary headings.
+- **Display SM** (`clamp(1.125rem, 1.8vw, 1.375rem)`, 1.25, -0.02em, 600): project, article, and role titles.
+- **Statement** (`clamp(1.25rem, 2vw, 1.75rem)`, 1.35, -0.02em, 500): one sentence between headings and body.
+- **Body** (1.0625rem / 1.6): reading copy, capped at 68ch; article prose runs to about 46rem.
+- **Label** (0.75–0.9375rem): sentence case, medium weight, soft or faint; no uppercase tracking.
 
-Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`. Tabular figures come from the mono face. Avoid faux weights: only 400, 500, and 600 are loaded.
+Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`. Numbers use `tabular-nums` where they align. No faux weights, no second face, no italic display.
 
 ## Layout
 
-A twelve-column grid inside a `78rem` container, with 1.25rem gutters on mobile, 2rem on tablet, and 2.5rem on desktop. The header is a fixed 68px rail with a bottom hairline; content starts below it. Navigation is DM Sans sentence case at 0.875rem, with the active item underlined in signal. The mobile drawer is a full-height sheet under the header, with serif navigation rows and 44px controls.
+An 8px spacing grid: 8, 16, 24, 32, 48, 64, 80. Content lives in a `72rem` container with 1.25rem gutters on mobile, 2rem on tablet, and 2.5rem on desktop. A twelve-column grid drives asymmetric sections; cards collapse to one column below their breakpoint. Nothing has a fixed pixel width wider than a 360px viewport.
 
-Home is asymmetric: eight columns for the name, a serif statement line, and the introduction, three for a modest 4:5 portrait marked by the hero circle (no caption, no badge); a statistics line set in display serif; then ledger sections for practice, selected work, writing, and contact. Projects and Blog use full-width ledger rows rather than grids of cards. About uses a two-column intro, a definition list of facts, a four-column skills index, and dated rows for experience and education. Contact pairs the direct channels with a borderless form. Every route ends with the same footer.
+The floating navigation is a `glass-pill` fixed near the top with the wordmark, five route links, the LeetCode popover trigger, and the resume action. On small screens it becomes an icon button that opens a `glass-panel` sheet with the same focus, Escape, and scroll-lock behavior. `<main id="main">` carries top clearance for the floating header. The footer repeats the primary links under a hairline rule.
 
-Sections use 3.75rem vertical padding on mobile and 5.5rem on desktop. Headings are separated from the preceding rule by at least 2.5rem and from their supporting copy by 1.25–1.5rem.
+Route structure:
 
-## Elevation & Depth
+| Route | Composition |
+| --- | --- |
+| `/` | Hero with role line, statement, resume/projects CTAs, socials, framed portrait, stat strip, capability cards, selected projects, writing preview, contact close |
+| `/about` | Intro with desk photo, details list, four skill cards, experience rows, one education section, second photo, contact close |
+| `/projects` | Case studies, live GitHub repository rows, language filters, and loading/error/empty states |
+| `/blog` | Featured article panel, earlier article panels, empty state |
+| `/blog/:id` | Glass article panel with metadata, markdown prose, contact link, related articles, not-found state |
+| `/contact` | Direct-channel glass panel and mailto composer glass panel |
+| `*` | Centered glass 404 panel with routes back into the site |
 
-There are no shadows. Depth is tonal: `ink-sunken` recedes, `ink` is the page, `ink-raised` advances for popovers, hovered rows, and inputs. Hairline rules do the structural work that borders and shadows would do in a card system. The only overlap is the LeetCode popover, a bordered raised surface anchored to its trigger.
+Sections use 4rem vertical padding on mobile and 7rem on desktop. The shell and footer are identical across routes.
 
-## Shapes
+## Elevation, Depth, and Shapes
 
-Square corners everywhere: buttons, inputs, popovers, images, and filter chips. Borders are always 1px and come from the rule/rule-strong pair. Images are framed by a single hairline; portrait is cropped 4:5, supporting photos 3:2.
+Depth comes from `backdrop-filter: blur(20px) saturate(180%)` plus the soft `--shadow-glass`; there are no hard offset shadows. Panels are 28px radius, pills are fully rounded, fields are 16px, and article imagery is rounded to 20px. Dividers are 1px `--rule`; outer glass edges are the lighter `--glass-border`.
 
-Geometry appears in exactly three places, all drawn from the same hairline weight and always tied to the grid — never a blob, sphere, glow, or particle:
-
-- **Hero portrait circle**: a 1px `rule-strong` circle centred on the portrait's top-right corner, cropped by the image edge. Ties the portrait to the grid without a badge or label.
-- **Section transition mark**: a short rule that steps into a small outlined square, sitting above the "Selected work" and "Selected projects" headings. It marks a block boundary with geometry instead of a divider band.
-- **Ledger row diagonal**: on hover, a ledger row reveals a two-hairline diagonal mark at its top-right, sliding inward and turning to signal. A geometric "this row opens", replacing an inline arrow icon.
-
-All three are decorative (`aria-hidden`) and never carry meaning on their own.
+The only overlap is the LeetCode popover, anchored to its control in the navigation pill. It keeps dialog semantics, closes on Escape and outside click, and uses the softened difficulty tokens for its bars.
 
 ## Icons
 
-One system, from Lucide, rendered through a single `Icon` component so every glyph shares a stroke and one of two sizes:
-
-- **Stroke**: 1.75 everywhere. Lucide's default 2 is too heavy at the inline size and reads unevenly across sizes; a held 1.75 keeps the same optical weight.
-- **Sizes**: `inline` (14px) for marks that sit with supporting text, `control` (16px) for buttons, navigation, and standalone controls.
-- **Where they appear**: external links (GitHub, LinkedIn, LeetCode, live demos), the resume download, the mail affordances, the theme toggle, the menu/close controls, and the repository star/fork counts. Never beside every heading, never as decoration, never standing in for copy.
-- **Accessibility**: icons are `aria-hidden` by default. Icon-only controls carry an `aria-label`; the stroke is inherited so a colored parent recolors the icon with it.
+Lucide icons render through one `Icon` component so every glyph shares a 1.75 stroke and one of two sizes: `inline` (14px) beside supporting text and `control` (16px) in buttons and controls. Icons appear with external profiles, the resume download, mail links, menu controls, and repository star/fork counts. They are `aria-hidden` by default; icon-only controls carry an accessible name.
 
 ## Components
 
-- **Primary button**: signal fill, on-signal text, 2.9rem minimum height, square, 0.7rem × 1.25rem padding, icon after the label. Hover shifts to signal-hover; focus uses the global 2px signal outline with 3px offset.
-- **Ghost button**: transparent, 1px rule-strong border, text color; hover turns the border and text signal.
-- **Text link**: mono or body, 44px minimum target when standalone, signal on hover, underline only in prose.
-- **Label**: mono, sentence case, faint by default; used only where the string is genuinely technical data. No rail of decorative labels, no page eyebrows.
-- **Ledger row**: 1px top rule, generous vertical padding, title and metadata on the left, supporting text on the right; no index column.
-- **Field**: transparent ground, no box, 1px bottom rule, 0.85rem vertical padding, signal underline and caret on focus. Labels sit above the field in mono.
-- **Theme toggle**: 44px square, 1px rule-strong border, sun/moon icon at control size; hover signal. No filled state.
-- **LeetCode popover**: raised panel, 1px rule-strong border, square, mono counts, 4px difficulty bars, Escape to close, closes on outside click.
+- **Primary button**: accent fill, white label, pill radius, 44px minimum height, icon after the label; hover uses `--accent-hover` with a 1px lift.
+- **Ghost button**: translucent white fill, `--rule` border, pill radius; hover moves border and text to accent.
+- **Text link**: Inter at 0.875rem, 44px minimum standalone target, accent on hover; underline only in prose and inline contexts.
+- **Glass panel**: translucent surface, 28px radius, 1px glass border, soft shadow; holds related content without becoming a decorative card.
+- **Field**: translucent white fill, 16px radius, 1px rule border, 44px minimum height; focus shows an accent border and a 3px accent halo.
+- **LeetCode popover**: glass panel with `tabular-nums` counts, softened difficulty bars, Escape and outside-click dismissal.
+- **Reveal**: content fades and lifts 18px once on intersection; no repeated animation on scroll.
+
+## Motion and Accessibility
+
+`Reveal` wraps sections with a 600ms opacity/transform transition at `threshold: 0.12` and an optional stagger delay. When `prefers-reduced-motion: reduce` is set, reveals render visible immediately and the global reduced-motion block collapses all animation and transition durations to `0.01ms`. Scroll behavior also becomes instant.
+
+Focus is a 2px accent outline with 3px offset. Standalone controls are at least 44px tall, the mobile menu returns focus to its trigger on Escape, and the dialog popover is dismissable by keyboard. The single white theme is fixed before paint, so no stored preference can flash a dark frame. No horizontal overflow at 360px.
 
 ## Do's and Don'ts
 
-- Do keep the palette to ink, paper, one signal orange, and the two rule tones. Tints of the ground are allowed; new hues are not.
-- Do use a hairline rule or spacing to separate content instead of a card, shadow, or radius.
-- Do let the serif heading carry the section. No kicker, eyebrow, or rail label sits above it.
-- Do set numbers, dates, stacks, and coordinates in mono; set reading copy in DM Sans; set headings in Instrument Serif.
-- Do keep standalone links and controls at 44px minimum, with visible signal focus rings and Escape-dismissable popovers.
-- Do verify contrast when changing a token; signal on ink must stay at or above 4.5:1.
-- Don't add project screenshots, client logos, testimonials, or metrics that do not exist in PRODUCT.md or the resume.
-- Don't introduce gradients, glass, blur, rounded cards, hard offset shadows, or a second accent.
-- Don't use monospace for prose, headings, navigation, or as decoration; it is reserved for counts, dates, stacks, repository metadata, and code.
-- Don't use section numbers, eyebrows, coordinates, "Fig."/"Plate" captions, availability badges, or invented diagrams. None of them carry information the reader needs.
-- Don't add a second accent use near a first: one signal per region, and only where it means interactive or active.
+- Do keep the palette to the white glass tokens plus the single blue accent and the three semantic difficulty colors.
+- Do use space and glass panels to group content; let typography establish hierarchy.
+- Do keep Inter everywhere in the UI, with monospace reserved for code blocks.
+- Do verify AA contrast when changing a text or accent token.
+- Do preserve 44px targets, the visible focus ring, reduced-motion behavior, and all live-data states.
+- Don't add a theme toggle, a dark ground, or any stored theme state.
+- Don't add colorful blobs, heavy gradients, or decorative glass that does not organize content.
+- Don't add project screenshots, client logos, testimonials, or metrics that are not already in `PRODUCT.md` or the resume.
+- Don't use monospace for labels, prose, or numbers; it belongs only in code blocks.
+- Don't add a second accent, hard offset shadows, or square hairline ledger rows; they belong to an earlier direction.

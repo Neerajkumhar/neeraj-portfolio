@@ -20,25 +20,25 @@ The portfolio is grounded in shipped production systems rather than tutorial wor
 
 ## Operating Context
 
-Visitors arrive from a resume, GitHub, LinkedIn, or a shared link. They scan the hero, selected work, and statistics; some open the resume or continue to About, Projects, Blog, or Contact. The site is a static Vite SPA with client-side routing, a light/dark theme toggle, a live GitHub repository feed, and a mailto-based contact composer with no backend.
+Visitors arrive from a resume, GitHub, LinkedIn, or a shared link. They scan the hero, selected work, and statistics; some open the resume or continue to About, Projects, Blog, or Contact. The site is a static Vite SPA with client-side routing, a single white theme, a live GitHub repository feed, and a mailto-based contact composer with no backend.
 
 ## Capabilities and Constraints
 
 - React + TypeScript single-page app built with Vite and Tailwind CSS.
-- Routes: Home, About, Projects, Blog, Blog post, Contact; all must keep working.
+- Routes: Home, About, Projects, Blog, Blog post, Contact, and a not-found page; all must keep working.
 - Projects page fetches public GitHub repositories live, with caching, loading, error, and filter states.
 - LeetCode figures are hardcoded because the public API sends no CORS headers.
 - Contact form composes a mailto message; there is no server.
 - Existing assets: square portrait (`profile.webp`), two 3:2 photos (`heroimg.webp`, `2.webp`), resume PDF/DOCX.
 - No project screenshots or case-study imagery exist and none may be fabricated.
-- Keep the light/dark theme toggle. Dark is the primary art direction.
+- One white theme only: no theme toggle, no stored preference, no alternate art direction.
 - Do not invent experience, metrics, testimonials, or clients.
 
 ## Brand Commitments
 
 - Name: Neeraj Kumhar. Role: Full-Stack Developer. Location: Jodhpur, Rajasthan. Availability: remote ready.
-- Binding visual direction from the brief: editorial, typography-driven, Swiss grid discipline; dark ground `#19191B`, primary text `#F2EFE9`, secondary `#AAA5A0`, accent `#F15A24`, subtle neutral borders.
-- Typefaces: Instrument Serif for display, DM Sans for interface/body, IBM Plex Mono for labels and metadata.
+- Binding visual direction: **Glass Ledger** — a minimal white canvas (`#F5F5F7`), near-black Inter type (`#1D1D1F`), soft translucent panels built with `backdrop-filter`, and one blue accent (`#0071E3`) reserved for actions and active states.
+- Typefaces: Inter for display, body, and interface; system monospace only inside code blocks.
 - Preserve the existing portfolio content, routes, links, resume downloads, and interactions.
 - Copy may be rewritten only within existing facts.
 
@@ -48,7 +48,9 @@ Visitors arrive from a resume, GitHub, LinkedIn, or a shared link. They scan the
 - `frontend/src/data/blog.ts`: existing published articles.
 - `frontend/public/img/resume.pdf` and `.docx`.
 - Live GitHub account: github.com/Neerajkumhar.
+- Public LinkedIn profile: linkedin.com/in/neeraj-kumhar.
 - Public LeetCode profile: leetcode.com/u/neerajkumhar2005.
+- Direct email: neerajarod@gmail.com.
 - Absent: project screenshots, client logos, testimonials, press. These must not be invented.
 
 ## Product Principles
