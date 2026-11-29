@@ -12,6 +12,7 @@ import { useGithubRepos } from '../hooks/useGithubRepos';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { featuredProjects, FeaturedProject } from '../data/profile';
 import Icon from '../components/Icon';
+import Reveal from '../components/Reveal';
 
 const PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
 
@@ -22,88 +23,90 @@ const CaseStudy: React.FC<{ project: FeaturedProject; repos: Project[] }> = ({
   const repo = findMatchingRepo(project.repoAliases, repos);
 
   return (
-    <article className="grid grid-cols-12 gap-x-6 gap-y-6 border-t border-[var(--rule)] py-9">
-      <header className="col-span-12 md:col-span-4">
-        <h3 className="display-sm">{project.name}</h3>
-        <p className="mt-1.5 text-[0.875rem] text-[var(--text-soft)]">{project.type}</p>
-        <p className="mt-4 text-[0.75rem] leading-relaxed text-[var(--text-faint)]">
-          {project.stack.join(' · ')}
-        </p>
-      </header>
+    <article className="glass-panel p-6 sm:p-8">
+      <div className="grid grid-cols-12 gap-x-8 gap-y-6">
+        <header className="col-span-12 md:col-span-4">
+          <h3 className="display-sm">{project.name}</h3>
+          <p className="mt-1.5 text-[0.875rem] text-[var(--text-soft)]">{project.type}</p>
+          <p className="mt-4 text-[0.75rem] leading-relaxed text-[var(--text-faint)]">
+            {project.stack.join(' · ')}
+          </p>
+        </header>
 
-      <div className="col-span-12 md:col-span-8">
-        <dl className="space-y-5">
-          <div>
-            <dt className="text-[0.8125rem] text-[var(--text-faint)]">Problem</dt>
-            <dd className="measure mt-1 text-[0.9375rem] text-[var(--text-soft)]">
-              {project.problem}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[0.8125rem] text-[var(--text-faint)]">My part</dt>
-            <dd className="measure mt-1 text-[0.9375rem] text-[var(--text-soft)]">
-              {project.contribution}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[0.8125rem] text-[var(--text-faint)]">Technical decisions</dt>
-            <dd className="mt-2">
-              <ul className="space-y-2 text-[0.9375rem] text-[var(--text-soft)]">
-                {project.decisions.map((decision) => (
-                  <li key={decision} className="measure">
-                    {decision}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[0.8125rem] text-[var(--text-faint)]">Outcome</dt>
-            <dd className="mt-2">
-              <ul className="space-y-2 text-[0.9375rem]">
-                {project.outcomes.map((outcome) => (
-                  <li key={outcome} className="measure">
-                    {outcome}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        </dl>
+        <div className="col-span-12 md:col-span-8">
+          <dl className="space-y-5">
+            <div>
+              <dt className="text-[0.8125rem] text-[var(--text-faint)]">Problem</dt>
+              <dd className="measure mt-1 text-[0.9375rem] text-[var(--text-soft)]">
+                {project.problem}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[0.8125rem] text-[var(--text-faint)]">My part</dt>
+              <dd className="measure mt-1 text-[0.9375rem] text-[var(--text-soft)]">
+                {project.contribution}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[0.8125rem] text-[var(--text-faint)]">Technical decisions</dt>
+              <dd className="mt-2">
+                <ul className="space-y-2 text-[0.9375rem] text-[var(--text-soft)]">
+                  {project.decisions.map((decision) => (
+                    <li key={decision} className="measure">
+                      {decision}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[0.8125rem] text-[var(--text-faint)]">Outcome</dt>
+              <dd className="mt-2">
+                <ul className="space-y-2 text-[0.9375rem]">
+                  {project.outcomes.map((outcome) => (
+                    <li key={outcome} className="measure">
+                      {outcome}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-          {repo ? (
-            <a
-              href={repo.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline"
-            >
-              Source on GitHub
-              <Icon icon={ArrowUpRight} />
-            </a>
-          ) : (
-            <a
-              href={PROFILE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
-            >
-              More on GitHub
-              <Icon icon={ArrowUpRight} />
-            </a>
-          )}
-          {repo?.demoUrl && (
-            <a
-              href={repo.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline"
-            >
-              Live demo
-              <Icon icon={ExternalLink} />
-            </a>
-          )}
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+            {repo ? (
+              <a
+                href={repo.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline"
+              >
+                Source on GitHub
+                <Icon icon={ArrowUpRight} />
+              </a>
+            ) : (
+              <a
+                href={PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
+              >
+                More on GitHub
+                <Icon icon={ArrowUpRight} />
+              </a>
+            )}
+            {repo?.demoUrl && (
+              <a
+                href={repo.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline"
+              >
+                Live demo
+                <Icon icon={ExternalLink} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>
@@ -114,58 +117,60 @@ const RepoRow: React.FC<{ project: Project }> = ({ project }) => {
   const color = getLanguageColor(project.language);
 
   return (
-    <article className="ledger-row grid grid-cols-12 gap-x-6 gap-y-2 border-t border-[var(--rule)] py-6 md:pr-8">
-      <div className="col-span-12 md:col-span-5">
-        <h3 className="display-sm">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="break-words transition-colors duration-150 hover:text-[var(--accent)]"
-          >
-            {project.title}
-          </a>
-        </h3>
-        <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] text-[var(--text-faint)]">
-          {project.language !== 'Other' && (
-            <span className="inline-flex items-center gap-1.5">
-              <span
-                className="h-2 w-2 shrink-0"
-                style={{ backgroundColor: color }}
-                aria-hidden="true"
-              />
-              {project.language}
+    <article className="glass-panel p-6 sm:p-7">
+      <div className="grid grid-cols-12 gap-x-6 gap-y-2">
+        <div className="col-span-12 md:col-span-5">
+          <h3 className="display-sm">
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="break-words transition-colors duration-150 hover:text-[var(--accent)]"
+            >
+              {project.title}
+            </a>
+          </h3>
+          <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] text-[var(--text-faint)]">
+            {project.language !== 'Other' && (
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className="h-2 w-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: color }}
+                  aria-hidden="true"
+                />
+                {project.language}
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1">
+              <Icon icon={Star} />
+              {project.stars}
             </span>
-          )}
-          <span className="inline-flex items-center gap-1">
-            <Icon icon={Star} />
-            {project.stars}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Icon icon={GitFork} />
-            {project.forks}
-          </span>
-          <span>{formatRelativeDate(project.updatedAt)}</span>
+            <span className="inline-flex items-center gap-1">
+              <Icon icon={GitFork} />
+              {project.forks}
+            </span>
+            <span>{formatRelativeDate(project.updatedAt)}</span>
+          </p>
+        </div>
+
+        <p className="col-span-12 text-[0.9375rem] text-[var(--text-soft)] md:col-span-7">
+          {project.description}
         </p>
+
+        {project.demoUrl && (
+          <p className="col-span-12">
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline"
+            >
+              Live demo
+              <Icon icon={ExternalLink} />
+            </a>
+          </p>
+        )}
       </div>
-
-      <p className="col-span-12 text-[0.9375rem] text-[var(--text-soft)] md:col-span-7">
-        {project.description}
-      </p>
-
-      {project.demoUrl && (
-        <p className="col-span-12">
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline"
-          >
-            Live demo
-            <Icon icon={ExternalLink} />
-          </a>
-        </p>
-      )}
     </article>
   );
 };
@@ -198,10 +203,10 @@ const Projects: React.FC = () => {
   const filterOptions = ['All', ...languages];
 
   return (
-    <div className="animate-fade-in">
-      <section className="container-editorial pt-10 sm:pt-14">
+    <div>
+      <section className="container-editorial pt-8 sm:pt-14">
         <h1 className="display-lg">Projects</h1>
-        <p className="measure mt-5 text-[var(--text-soft)]">
+        <p className="measure mt-5 text-[1rem] text-[var(--text-soft)]">
           Case studies &mdash; what the problem was, what I built, and the engineering decisions.
           Below them, every public repository, pulled live from GitHub.
         </p>
@@ -219,14 +224,12 @@ const Projects: React.FC = () => {
       </section>
 
       <section className="container-editorial section pt-0">
-        <span aria-hidden="true" className="flex items-center gap-2">
-          <span className="block h-px w-10 bg-[var(--rule-strong)]" />
-          <span className="block h-1.5 w-1.5 border border-[var(--rule-strong)]" />
-        </span>
-        <h2 className="display-md mt-4">Case studies</h2>
-        <div className="mt-6 border-b border-[var(--rule)]">
-          {featuredProjects.map((project) => (
-            <CaseStudy key={project.name} project={project} repos={repos} />
+        <h2 className="display-md">Case studies</h2>
+        <div className="mt-8 grid gap-4">
+          {featuredProjects.map((project, index) => (
+            <Reveal key={project.name} delay={Math.min(index * 50, 150)}>
+              <CaseStudy project={project} repos={repos} />
+            </Reveal>
           ))}
         </div>
       </section>
@@ -244,15 +247,15 @@ const Projects: React.FC = () => {
         </div>
 
         {!loading && !error && repos.length > 0 && (
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-3 border-b border-[var(--rule)] pb-3">
-            <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
+          <div className="glass-pill mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 p-2">
+            <div className="hidden flex-wrap items-center gap-1 sm:flex">
               {filterOptions.map((language) => (
                 <button
                   key={language}
                   type="button"
                   onClick={() => setSelectedLanguage(language)}
                   aria-pressed={selectedLanguage === language}
-                  className={`inline-flex min-h-[44px] items-center px-2.5 text-[0.8125rem] transition-colors duration-150 ${
+                  className={`inline-flex min-h-[44px] items-center rounded-full px-3.5 text-[0.8125rem] transition-colors duration-150 ${
                     selectedLanguage === language
                       ? 'bg-[var(--accent)] text-[var(--on-accent)]'
                       : 'text-[var(--text-soft)] hover:text-[var(--text)]'
@@ -268,7 +271,7 @@ const Projects: React.FC = () => {
               <select
                 value={selectedLanguage}
                 onChange={(event) => setSelectedLanguage(event.target.value)}
-                className="min-h-[44px] border border-[var(--rule-strong)] bg-[var(--bg)] px-3 text-[0.8125rem] text-[var(--text)]"
+                className="field min-h-[44px] w-auto py-2 text-[0.8125rem]"
               >
                 {filterOptions.map((language) => (
                   <option key={language} value={language}>
@@ -278,26 +281,26 @@ const Projects: React.FC = () => {
               </select>
             </label>
 
-            <span className="text-[0.8125rem] text-[var(--text-faint)] sm:ml-auto">
+            <span className="px-2 text-[0.8125rem] text-[var(--text-faint)] sm:ml-auto">
               {filteredRepos.length} shown
             </span>
           </div>
         )}
 
-        <div className="pt-2">
+        <div className="mt-4 grid gap-4">
           {loading && (
-            <div aria-label="Loading repositories" role="status">
+            <div aria-label="Loading repositories" role="status" className="glass-panel p-6">
               {Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className="grid min-h-[88px] grid-cols-12 gap-x-6 border-t border-[var(--rule)] py-6"
+                  className="grid min-h-[88px] grid-cols-12 gap-x-6 border-t border-[var(--rule)] py-6 first:border-0"
                 >
                   <div className="col-span-12 md:col-span-5">
-                    <div className="h-5 w-40 animate-pulse bg-[var(--rule-strong)]" />
-                    <div className="mt-3 h-3 w-32 animate-pulse bg-[var(--rule)]" />
+                    <div className="h-5 w-40 animate-pulse rounded-full bg-[var(--rule-strong)]" />
+                    <div className="mt-3 h-3 w-32 animate-pulse rounded-full bg-[var(--rule)]" />
                   </div>
                   <div className="col-span-12 mt-3 md:col-span-7 md:mt-0">
-                    <div className="h-3 w-full animate-pulse bg-[var(--rule)]" />
+                    <div className="h-3 w-full animate-pulse rounded-full bg-[var(--rule)]" />
                   </div>
                 </div>
               ))}
@@ -305,7 +308,7 @@ const Projects: React.FC = () => {
           )}
 
           {!loading && error && (
-            <div role="alert" className="max-w-xl border-t border-[var(--rule-strong)] py-10">
+            <div role="alert" className="glass-panel max-w-2xl p-7 sm:p-9">
               <p className="display-sm">Repository feed is unavailable right now.</p>
               <p className="mt-3 text-[0.875rem] text-[var(--text-soft)]">
                 GitHub did not return the list. The case studies above are still complete, and you can
@@ -332,9 +335,9 @@ const Projects: React.FC = () => {
           )}
 
           {!loading && !error && repos.length === 0 && (
-            <div className="border-t border-[var(--rule)] py-10">
+            <div className="glass-panel max-w-2xl p-7 sm:p-9">
               <p className="display-sm">No public repositories to list.</p>
-              <p className="mt-3 max-w-xl text-[0.875rem] text-[var(--text-soft)]">
+              <p className="mt-3 text-[0.875rem] text-[var(--text-soft)]">
                 GitHub returned an empty list for this account. The case studies above are the
                 finished work, and the profile has everything else.
               </p>
@@ -351,7 +354,7 @@ const Projects: React.FC = () => {
           )}
 
           {!loading && !error && repos.length > 0 && filteredRepos.length === 0 && (
-            <div className="border-t border-[var(--rule)] py-10">
+            <div className="glass-panel max-w-2xl p-7 sm:p-9">
               <p className="text-[0.9375rem] text-[var(--text-soft)]">
                 No repositories use {selectedLanguage}.
               </p>
@@ -365,26 +368,25 @@ const Projects: React.FC = () => {
             </div>
           )}
 
+          {!loading && !error &&
+            filteredRepos.map((repo, index) => (
+              <Reveal key={repo.id} delay={Math.min(index * 40, 120)}>
+                <RepoRow project={repo} />
+              </Reveal>
+            ))}
+
           {!loading && !error && filteredRepos.length > 0 && (
-            <div className="border-b border-[var(--rule)]">
-              {filteredRepos.map((repo) => (
-                <RepoRow key={repo.id} project={repo} />
-              ))}
-            </div>
+            <a
+              href={PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
+            >
+              See everything on GitHub
+              <Icon icon={ArrowRight} />
+            </a>
           )}
         </div>
-
-        {!loading && !error && filteredRepos.length > 0 && (
-          <a
-            href={PROFILE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
-          >
-            See everything on GitHub
-            <Icon icon={ArrowRight} />
-          </a>
-        )}
       </section>
     </div>
   );
