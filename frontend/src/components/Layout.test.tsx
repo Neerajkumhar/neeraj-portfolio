@@ -13,8 +13,8 @@ const renderLayout = () =>
     </MemoryRouter>,
   );
 
-describe('glass app shell', () => {
-  it('renders the five primary links, no theme toggle, and a glass header', () => {
+describe('compact glass app shell', () => {
+  it('renders the five primary links, no theme toggle, and a glass header bar', () => {
     renderLayout();
 
     const primary = screen.getByRole('navigation', { name: /primary/i });

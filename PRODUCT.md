@@ -20,7 +20,7 @@ The portfolio is grounded in shipped production systems rather than tutorial wor
 
 ## Operating Context
 
-Visitors arrive from a resume, GitHub, LinkedIn, or a shared link. They scan the hero, selected work, and statistics; some open the resume or continue to About, Projects, Blog, or Contact. The site is a static Vite SPA with client-side routing, a single white theme, a live GitHub repository feed, and a mailto-based contact composer with no backend.
+Visitors arrive from a resume, GitHub, LinkedIn, or a shared link. They scan the hero, selected work, and statistics; some open the resume or continue to About, Projects, Blog, or Contact. The site is a static Vite SPA with client-side routing, a single light glass theme, a live GitHub repository feed, and a mailto-based contact composer with no backend.
 
 ## Capabilities and Constraints
 
@@ -29,15 +29,15 @@ Visitors arrive from a resume, GitHub, LinkedIn, or a shared link. They scan the
 - Projects page fetches public GitHub repositories live, with caching, loading, error, and filter states.
 - LeetCode figures are hardcoded because the public API sends no CORS headers.
 - Contact form composes a mailto message; there is no server.
-- Existing assets: square portrait (`profile.webp`), two 3:2 photos (`heroimg.webp`, `2.webp`), resume PDF/DOCX.
+- Existing assets: square portrait (`profile.webp`), one 3:2 photo (`heroimg.webp`), resume PDF/DOCX.
 - No project screenshots or case-study imagery exist and none may be fabricated.
-- One white theme only: no theme toggle, no stored preference, no alternate art direction.
+- One light glass theme only: no theme toggle, no stored preference, no alternate art direction.
 - Do not invent experience, metrics, testimonials, or clients.
 
 ## Brand Commitments
 
 - Name: Neeraj Kumhar. Role: Full-Stack Developer. Location: Jodhpur, Rajasthan. Availability: remote ready.
-- Binding visual direction: **Glass Ledger** — a minimal white canvas (`#F5F5F7`), near-black Inter type (`#1D1D1F`), soft translucent panels built with `backdrop-filter`, and one blue accent (`#0071E3`) reserved for actions and active states.
+- Binding visual direction: **Compact Glass** — a near-white canvas (`#F5F5F7`), frosted panels built with `backdrop-filter` and translucent borders, near-black Inter type (`#1D1D1F`), and one blue accent (`#0071E3`) reserved for actions and active states.
 - Typefaces: Inter for display, body, and interface; system monospace only inside code blocks.
 - Preserve the existing portfolio content, routes, links, resume downloads, and interactions.
 - Copy may be rewritten only within existing facts.
@@ -63,4 +63,4 @@ Visitors arrive from a resume, GitHub, LinkedIn, or a shared link. They scan the
 
 ## Accessibility & Inclusion
 
-WCAG AA contrast for text and controls, visible keyboard focus, semantic landmarks and headings, meaningful image alt text, minimum 44px touch targets, reduced-motion support, and no horizontal overflow at any supported width.
+WCAG AA contrast for text and controls, visible keyboard focus, semantic landmarks and headings, meaningful image alt text, minimum 36px touch targets, reduced-motion support, and no horizontal overflow at any supported width.

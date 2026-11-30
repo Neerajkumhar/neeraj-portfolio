@@ -38,7 +38,7 @@ const LeetCodeStats: React.FC = () => {
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        className="inline-flex min-h-[44px] items-center gap-2 py-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
+        className="inline-flex min-h-[36px] items-center gap-1.5 py-1.5 text-[0.8125rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
       >
         <Icon icon={BarChart3} />
         LeetCode
@@ -51,7 +51,7 @@ const LeetCodeStats: React.FC = () => {
         <div
           role="dialog"
           aria-label="LeetCode statistics"
-          className="glass-panel absolute right-0 top-full z-50 mt-3 w-64 p-5"
+          className="glass-panel absolute right-0 top-full z-50 mt-2 w-56 p-3.5"
         >
           <button
             ref={closeRef}
@@ -60,29 +60,29 @@ const LeetCodeStats: React.FC = () => {
               setIsOpen(false);
               requestAnimationFrame(() => triggerRef.current?.focus());
             }}
-            className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-faint)] transition-colors duration-150 hover:text-[var(--text)]"
+            className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-faint)] transition-colors duration-150 hover:text-[var(--text)]"
             aria-label="Close"
           >
             <Icon icon={X} size="control" />
           </button>
 
-          <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-[var(--rule)] pb-3 pr-6">
-            <span className="text-[0.8125rem] text-[var(--text-faint)]">Total solved</span>
-            <span className="tabular-nums text-lg text-[var(--text)]">
+          <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-[var(--rule)] pb-2 pr-4">
+            <span className="text-[0.75rem] text-[var(--text-faint)]">Total solved</span>
+            <span className="tabular-nums text-[0.9375rem] text-[var(--text)]">
               {STATS.totalSolved}
             </span>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             {[
               { label: 'Easy', value: STATS.easySolved, color: 'var(--diff-easy)' },
               { label: 'Medium', value: STATS.mediumSolved, color: 'var(--diff-medium)' },
               { label: 'Hard', value: STATS.hardSolved, color: 'var(--diff-hard)' },
             ].map((row) => (
               <div key={row.label}>
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-[0.8125rem] text-[var(--text-faint)]">{row.label}</span>
-                  <span className="tabular-nums text-xs text-[var(--text-soft)]">
+                <div className="mb-1.5 flex items-center justify-between">
+                  <span className="text-[0.75rem] text-[var(--text-faint)]">{row.label}</span>
+                  <span className="tabular-nums text-[0.75rem] text-[var(--text-soft)]">
                     {row.value}
                   </span>
                 </div>
@@ -104,7 +104,7 @@ const LeetCodeStats: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsOpen(false)}
-            className="mt-4 flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
+            className="mt-3 flex min-h-[36px] items-center gap-1.5 text-[0.8125rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
           >
             LeetCode profile
             <Icon icon={ArrowRight} />

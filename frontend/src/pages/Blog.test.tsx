@@ -13,7 +13,7 @@ describe('Blog', () => {
     vi.restoreAllMocks();
   });
 
-  it('lists the real articles inside glass surfaces', () => {
+  it('lists the real articles inside glass panels', () => {
     render(
       <MemoryRouter>
         <Blog />

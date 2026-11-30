@@ -19,7 +19,7 @@ describe('Home', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders the real identity, CTAs, stats, glass surfaces, and contact close', () => {
+  it('renders the real identity, CTAs, stats, glass panels, and contact close', () => {
     renderHome();
 
     expect(

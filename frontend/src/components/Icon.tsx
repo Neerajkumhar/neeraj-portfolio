@@ -12,10 +12,10 @@ export interface IconProps extends Omit<React.ComponentProps<LucideIcon>, 'size'
 }
 
 const SIZE_CLASS: Record<IconSize, string> = {
-  // Sits with 13-15px supporting text: inline arrows, metadata marks.
-  inline: 'h-3.5 w-3.5',
+  // Sits with 12-13px supporting text: inline arrows, metadata marks.
+  inline: 'h-3 w-3',
   // Sits with buttons, nav, and standalone controls.
-  control: 'h-4 w-4',
+  control: 'h-3.5 w-3.5',
 };
 
 const STROKE = 1.75;

@@ -29,19 +29,19 @@ export default {
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       maxWidth: {
-        measure: '68ch',
+        measure: '60ch',
       },
       transitionDuration: {
         150: '150ms',
       },
       keyframes: {
         'fade-in': {
-          '0%': { opacity: '0', transform: 'translateY(6px)' },
+          '0%': { opacity: '0', transform: 'translateY(4px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
       animation: {
-        'fade-in': 'fade-in 220ms ease-out both',
+        'fade-in': 'fade-in 180ms ease-out both',
       },
     },
   },

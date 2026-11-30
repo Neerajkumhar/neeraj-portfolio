@@ -71,9 +71,9 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   };
 
   const linkClass = (isActive: boolean) =>
-    `relative inline-flex min-h-[44px] items-center py-2 text-[0.8125rem] transition-colors duration-150 ${
+    `relative inline-flex min-h-[36px] items-center py-1.5 text-[0.75rem] transition-colors duration-150 ${
       isActive
-        ? 'text-[var(--text)] after:absolute after:inset-x-2 after:bottom-2 after:h-[2px] after:rounded-full after:bg-[var(--accent)]'
+        ? 'text-[var(--text)] after:absolute after:inset-x-1.5 after:bottom-1.5 after:h-[2px] after:bg-[var(--accent)]'
         : 'text-[var(--text-soft)] hover:text-[var(--text)]'
     }`;
 
@@ -81,28 +81,28 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)]">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:border focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:px-5 focus:py-3 focus:text-sm focus:text-[var(--text)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:border focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:text-[0.8125rem] focus:text-[var(--text)]"
       >
         Skip to content
       </a>
 
       <header className="fixed inset-x-0 top-4 z-50">
         <div className="container-editorial">
-          <div className="glass-pill flex min-h-[60px] items-center justify-between gap-3 px-4 sm:px-5">
+          <div className="glass-pill flex min-h-[44px] items-center justify-between gap-2 px-3 sm:px-4">
             <Link
               to="/"
-              className="group flex items-center gap-2.5 py-2 text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
+              className="group flex items-center gap-1.5 py-1.5 text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--text)] text-[0.6875rem] font-semibold tracking-wide text-white">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--text)] text-[0.6875rem] font-semibold tracking-wide text-white">
                 NK
               </span>
-              <span className="hidden text-[0.9375rem] font-semibold tracking-[-0.02em] lg:inline">
+              <span className="hidden text-[0.8125rem] font-semibold tracking-[-0.02em] lg:inline">
                 Neeraj Kumhar
               </span>
             </Link>
 
             <nav aria-label="Primary" className="hidden md:block">
-              <ul className="flex items-center gap-1 lg:gap-3">
+              <ul className="flex items-center gap-1 lg:gap-2">
                 {navItems.map((item) => (
                   <li key={item.name}>
                     <Link
@@ -117,14 +117,14 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               </ul>
             </nav>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <div className="hidden md:block">
                 <LeetCodeStats />
               </div>
               <a
                 href={profile.resume}
                 download
-                className="btn-primary hidden min-h-[44px] px-4 text-[0.8125rem] sm:inline-flex"
+                className="btn-primary hidden min-h-[36px] px-3 text-[0.75rem] sm:inline-flex"
               >
                 Résumé
               </a>
@@ -135,7 +135,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
                 aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-                className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)] md:hidden"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)] md:hidden"
               >
                 <Icon icon={isMenuOpen ? X : Menu} size="control" />
               </button>
@@ -146,7 +146,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <div
               ref={drawerRef}
               id="mobile-menu"
-              className="glass-panel absolute inset-x-4 top-full mt-3 max-h-[calc(100dvh-6rem)] overflow-y-auto p-5 md:hidden"
+              className="glass-panel absolute inset-x-4 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto p-3.5 md:hidden"
             >
               <nav aria-label="Mobile">
                 <ul>
@@ -155,7 +155,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                       <Link
                         to={item.path}
                         aria-current={location.pathname === item.path ? 'page' : undefined}
-                        className={`flex min-h-[52px] items-center text-[1rem] transition-colors duration-150 ${
+                        className={`flex min-h-[40px] items-center text-[0.875rem] transition-colors duration-150 ${
                           location.pathname === item.path
                             ? 'text-[var(--accent)]'
                             : 'text-[var(--text)] hover:text-[var(--accent)]'
@@ -168,19 +168,19 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 </ul>
               </nav>
 
-              <div className="mt-5 flex flex-col gap-2">
+              <div className="mt-3 flex flex-col gap-1.5">
                 <LeetCodeStats />
                 <a
                   href={profile.resume}
                   download
-                  className="btn-ghost justify-start text-[0.875rem]"
+                  className="btn-ghost justify-start text-[0.8125rem]"
                 >
                   <Icon icon={ArrowDownToLine} />
                   Download résumé
                 </a>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] hover:text-[var(--accent)]"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-[0.8125rem] text-[var(--text-soft)] hover:text-[var(--accent)]"
                 >
                   <Icon icon={Mail} />
                   Email
@@ -191,13 +191,13 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} className="flex-1 pt-24 sm:pt-28 md:pt-32">
+      <main id="main" tabIndex={-1} className="flex-1 pt-16 sm:pt-20 md:pt-24">
         {children}
       </main>
 
       <footer className="mt-auto border-t border-[var(--rule)]">
-        <div className="container-editorial py-12 md:py-16">
-          <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
+        <div className="container-editorial py-6 md:py-7">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <Link
                 to="/"
@@ -205,20 +205,20 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               >
                 Neeraj Kumhar
               </Link>
-              <p className="mt-3 text-[0.875rem] text-[var(--text-soft)]">
+              <p className="mt-2 text-[0.8125rem] text-[var(--text-soft)]">
                 Full-stack developer. {profile.location}. {profile.availability}.
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 md:items-end">
+            <div className="flex flex-col gap-2 md:items-end">
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex min-h-[44px] items-center gap-2 text-[0.9375rem] text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 text-[0.8125rem] text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
               >
                 <Icon icon={Mail} />
                 {profile.email}
               </a>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                 {[
                   { label: 'GitHub', href: profile.links.github, icon: Github, external: true },
                   { label: 'LinkedIn', href: profile.links.linkedin, icon: Linkedin, external: true },
@@ -231,7 +231,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                     {...(link.external
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : { download: true })}
-                    className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 text-[0.8125rem] text-[var(--text-soft)] transition-colors duration-150 hover:text-[var(--accent)]"
                   >
                     <Icon icon={link.icon} />
                     {link.label}
@@ -241,11 +241,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col justify-between gap-2 border-t border-[var(--rule)] pt-5 sm:flex-row">
-            <p className="text-[0.8125rem] text-[var(--text-faint)]">
+          <div className="mt-7 flex flex-col justify-between gap-1.5 border-t border-[var(--rule)] pt-3 sm:flex-row">
+            <p className="text-[0.75rem] text-[var(--text-faint)]">
               &copy; {new Date().getFullYear()} Neeraj Kumhar
             </p>
-            <p className="text-[0.8125rem] text-[var(--text-faint)]">
+            <p className="text-[0.75rem] text-[var(--text-faint)]">
               Built with React &amp; Vite
             </p>
           </div>

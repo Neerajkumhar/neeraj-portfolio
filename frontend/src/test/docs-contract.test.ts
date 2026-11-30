@@ -10,17 +10,17 @@ const docs = [
 ];
 
 describe('design and product documentation', () => {
-  it.each(docs)('$name describes the shipped white glass direction', ({ body }) => {
-    expect(body).toContain('Glass Ledger');
+  it.each(docs)('$name describes the shipped compact glass direction', ({ body }) => {
+    expect(body).toContain('Compact Glass');
     expect(body).toContain('#F5F5F7');
     expect(body).toContain('#0071E3');
     expect(body).toContain('backdrop-filter');
   });
 
-  it.each(docs)('$name has no stale dark editorial commitments', ({ body }) => {
-    expect(body).not.toContain('#19191B');
-    expect(body).not.toContain('#F15A24');
-    expect(body).not.toContain('dark is the primary');
-    expect(body).not.toContain("Don't introduce gradients, glass, blur");
+  it.each(docs)('$name has no stale classical commitments', ({ body }) => {
+    expect(body).not.toContain('Classical Ledger');
+    expect(body).not.toContain('#F3EFE7');
+    expect(body).not.toContain('#8A3B24');
+    expect(body).not.toContain('Newsreader');
   });
 });

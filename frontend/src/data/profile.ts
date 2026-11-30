@@ -19,7 +19,6 @@ export const profile = {
       height: 400,
       alt: 'Neeraj Kumhar working at a desk',
     },
-    about: { src: '/img/2.webp', width: 600, height: 400, alt: 'Photograph of Neeraj Kumhar' },
   },
   summary:
     'Full-stack developer with 3+ years building production web applications in the MERN and Next.js ecosystems. I work on real-time systems, multi-vendor commerce, and the performance work that keeps them fast — including a 35% bundle-size reduction on production builds and storefront loads held under 1.2s through caching.',

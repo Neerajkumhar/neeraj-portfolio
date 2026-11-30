@@ -12,17 +12,18 @@ const tokens: Record<string, string> = {
   '--text': '#1d1d1f',
   '--text-soft': '#6e6e73',
   '--text-faint': '#86868b',
-  '--rule': 'rgba(29, 29, 31, 0.10)',
+  '--rule': 'rgba(29, 29, 31, 0.1)',
+  '--rule-strong': 'rgba(29, 29, 31, 0.16)',
   '--accent': '#0071e3',
   '--accent-hover': '#0077ed',
   '--on-accent': '#ffffff',
-  '--shadow-glass': '0 10px 40px rgba(0, 0, 0, 0.06)',
+  '--shadow-glass': '0 8px 28px rgba(0, 0, 0, 0.05)',
   '--diff-easy': '#2e7d5b',
   '--diff-medium': '#a36a00',
   '--diff-hard': '#c0392b',
 };
 
-describe('white glass design contract', () => {
+describe('compact glass design contract', () => {
   it('defines every exact token in the stylesheet', () => {
     const css = read('src/index.css');
     for (const [name, value] of Object.entries(tokens)) {
@@ -34,8 +35,19 @@ describe('white glass design contract', () => {
     const css = read('src/index.css');
     expect(css).toContain('.glass-panel');
     expect(css).toContain('.glass-pill');
-    expect(css).toContain('backdrop-filter: blur(20px) saturate(180%)');
+    expect(css).toContain('backdrop-filter: blur(18px) saturate(160%)');
     expect(css).toContain('var(--glass)');
+    expect(css).toContain('border-radius: 14px');
+    expect(css).toContain('border-radius: 9999px');
+  });
+
+  it('keeps the scale compact', () => {
+    const css = read('src/index.css');
+    expect(css).toMatch(/\.display-xl \{[\s\S]*?font-size: clamp\(2rem, 4vw, 3rem\)/);
+    expect(css).toContain('font-size: 0.9375rem;');
+    expect(css).toMatch(/\.section \{[\s\S]*?padding-block: 2\.5rem/);
+    expect(css).toContain('min-height: 2.25rem;');
+    expect(css).toContain('max-width: 60rem;');
   });
 
   it('disables motion for reduced-motion visitors', () => {
@@ -45,19 +57,13 @@ describe('white glass design contract', () => {
     );
   });
 
-  it('removes all dark-theme and retired-font rules', () => {
-    const css = read('src/index.css');
-    expect(css).not.toContain('.dark {');
-    expect(css).not.toContain("@import '@fontsource/instrument-serif");
-    expect(css).not.toContain("@import '@fontsource/dm-sans");
-    expect(css).not.toContain("@import '@fontsource/ibm-plex-mono");
-  });
-
-  it('uses Inter as the sans family in the Tailwind config', () => {
+  it('uses Inter for display, UI, and prose in the Tailwind config', () => {
     const config = read('tailwind.config.js');
+    expect(config).toMatch(/display:\s*\['Inter'/);
     expect(config).toMatch(/sans:\s*\['Inter'/);
-    expect(config).not.toContain("'Instrument Serif'");
+    expect(config).not.toContain("'Newsreader'");
     expect(config).not.toContain("'DM Sans'");
+    expect(config).not.toContain("'IBM Plex Mono'");
   });
 
   it('has no pre-paint dark script or theme lookup', () => {
@@ -66,7 +72,7 @@ describe('white glass design contract', () => {
     expect(html).not.toContain("localStorage.getItem('theme')");
   });
 
-  it('no longer wraps the app in a theme provider', () => {
+  it('does not wrap the app in a theme provider', () => {
     expect(read('src/App.tsx')).not.toContain('ThemeProvider');
   });
 });

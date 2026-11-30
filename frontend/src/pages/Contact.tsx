@@ -63,15 +63,15 @@ const Contact: React.FC = () => {
 
   return (
     <div>
-      <section className="container-editorial pt-8 sm:pt-14">
+      <section className="container-editorial pt-5 sm:pt-8">
         <Reveal>
           <h1 className="display-lg">Contact</h1>
-          <p className="statement mt-4 max-w-[26ch] text-[var(--text)]">
+          <p className="statement mt-3 max-w-[26ch] text-[var(--text)]">
             Tell me what you are building.
           </p>
-          <div className="grid grid-cols-12 items-center gap-y-8 pt-6 lg:gap-x-12">
+          <div className="grid grid-cols-12 items-center gap-y-5 pt-4 lg:gap-x-8">
             <div className="col-span-12 lg:col-span-8">
-              <p className="measure text-[1rem] text-[var(--text-soft)]">
+              <p className="measure text-[0.875rem] text-[var(--text-soft)]">
                 Open to remote roles and freelance projects. Tell me what you are building and where
                 you need help &mdash; email is the fastest route, and I reply to everything.
               </p>
@@ -79,7 +79,7 @@ const Contact: React.FC = () => {
             <div className="col-span-12 lg:col-span-4">
               <a
                 href={`mailto:${profile.email}`}
-                className="glass-pill group inline-flex min-h-[44px] max-w-full items-center justify-between gap-4 px-5 py-3 text-[0.9375rem] transition-colors duration-150 hover:text-[var(--accent)]"
+                className="glass-pill group inline-flex min-h-[36px] max-w-full items-center justify-between gap-3 px-4 py-2 text-[0.8125rem] transition-colors duration-150 hover:text-[var(--accent)]"
               >
                 <span className="break-all">{profile.email}</span>
                 <Icon
@@ -94,24 +94,24 @@ const Contact: React.FC = () => {
       </section>
 
       <section className="container-editorial section">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-6">
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-4">
           <Reveal>
-            <div className="glass-panel h-full p-6 sm:p-8">
+            <div className="glass-panel h-full p-4 sm:p-5">
               <h2 className="display-md">Direct</h2>
-              <dl className="mt-6">
+              <dl className="mt-4">
                 {channels.map((channel) => (
                   <div
                     key={channel.label}
-                    className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-4 border-t border-[var(--rule)] py-4 first:border-0"
+                    className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-3 border-t border-[var(--rule)] py-2.5 first:border-0"
                   >
-                    <dt className="text-[0.8125rem] text-[var(--text-faint)]">{channel.label}</dt>
-                    <dd className="break-all text-[0.875rem] text-[var(--text-soft)]">
+                    <dt className="text-[0.75rem] text-[var(--text-faint)]">{channel.label}</dt>
+                    <dd className="break-all text-[0.8125rem] text-[var(--text-soft)]">
                       {channel.href ? (
                         <a
                           href={channel.href}
                           target={channel.href.startsWith('http') ? '_blank' : undefined}
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors duration-150 hover:text-[var(--accent)]"
+                          className="inline-flex min-h-[36px] items-center gap-1 transition-colors duration-150 hover:text-[var(--accent)]"
                         >
                           {channel.value}
                           {channel.href.startsWith('http') && (
@@ -129,12 +129,12 @@ const Contact: React.FC = () => {
           </Reveal>
 
           <Reveal delay={80}>
-            <div className="glass-panel h-full p-6 sm:p-8">
+            <div className="glass-panel h-full p-4 sm:p-5">
               <h2 className="display-md">Send a message</h2>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+              <form onSubmit={handleSubmit} className="mt-4 space-y-3" noValidate>
                 <div>
-                  <label htmlFor="name" className="mb-2 block text-[0.8125rem] text-[var(--text-soft)]">
+                  <label htmlFor="name" className="mb-1.5 block text-[0.75rem] text-[var(--text-soft)]">
                     Name
                   </label>
                   <input
@@ -152,7 +152,7 @@ const Contact: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="mb-2 block text-[0.8125rem] text-[var(--text-soft)]">
+                  <label htmlFor="email" className="mb-1.5 block text-[0.75rem] text-[var(--text-soft)]">
                     Email <span className="text-[var(--text-faint)]">(optional)</span>
                   </label>
                   <input
@@ -168,7 +168,7 @@ const Contact: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="mb-2 block text-[0.8125rem] text-[var(--text-soft)]">
+                  <label htmlFor="message" className="mb-1.5 block text-[0.75rem] text-[var(--text-soft)]">
                     Message
                   </label>
                   <textarea
@@ -185,7 +185,7 @@ const Contact: React.FC = () => {
                 </div>
 
                 {error && (
-                  <p id="form-error" role="alert" className="text-[0.875rem] text-[var(--accent)]">
+                  <p id="form-error" role="alert" className="text-[0.8125rem] text-[var(--accent)]">
                     {error}
                   </p>
                 )}
@@ -195,7 +195,7 @@ const Contact: React.FC = () => {
                   <Icon icon={ArrowUpRight} size="control" />
                 </button>
 
-                <p className="text-[0.875rem] leading-relaxed text-[var(--text-faint)]">
+                <p className="text-[0.8125rem] leading-relaxed text-[var(--text-faint)]">
                   This composes the message and opens it in your own mail app. Prefer to write
                   directly? Email{' '}
                   <a href={`mailto:${profile.email}`} className="text-[var(--accent)] underline decoration-1 underline-offset-4 hover:no-underline">

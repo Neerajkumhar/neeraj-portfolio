@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import About from './About';
-import { profile } from '../data/profile';
 
 describe('About', () => {
   beforeEach(() => {
@@ -13,7 +12,7 @@ describe('About', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders one education section, the real sections, both facts, and glass surfaces', () => {
+  it('renders one education section, the real sections, both facts, and glass panels', () => {
     render(
       <MemoryRouter>
         <About />
@@ -24,7 +23,6 @@ describe('About', () => {
     expect(screen.getByRole('heading', { name: 'Details' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Technical focus' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Experience' })).toBeInTheDocument();
-    expect(screen.getByAltText(profile.images.about.alt)).toBeInTheDocument();
     expect(document.querySelector('.glass-panel')).not.toBeNull();
   });
 });

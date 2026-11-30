@@ -12,7 +12,7 @@ describe('Contact', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders the fields, a glass surface, and the direct email link', () => {
+  it('renders the fields, a glass panel, and the direct email link', () => {
     const { container } = render(<Contact />);
 
     expect(screen.getByLabelText(/^name/i)).toBeInTheDocument();
